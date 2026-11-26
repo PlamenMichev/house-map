@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Shortlist Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="houses.js"></script>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#fffdf9; --ink:#1f2328; --muted:#6b6f76; --line:#e4e0d8;
+  --accent:#1d5c4d; --good:#1f7a4c; --good-bg:#e7f4ec; --bad:#a33a2a; --bad-bg:#fbebe7;
+  --fast:#1f7a4c; --mid:#c98a12; --slow:#b3412e; --dest:#24324a;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#14161a; --panel:#1c1f24; --ink:#e8e6e1; --muted:#9aa0a8; --line:#2c3037;
+  --accent:#6fc2a8; --good:#7fd1a2; --good-bg:#1b2c23; --bad:#f09a88; --bad-bg:#33201c; --dest:#c9d3e6;}
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+.app{display:grid;grid-template-columns:380px 1fr;height:100%}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow:auto;display:flex;flex-direction:column}
+header{padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+h1{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:13px}
+#map{height:100%;min-height:300px}
+.list{padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;align-items:center;gap:4px}
+.row .item{flex:1;min-width:0}
+.adlink{flex:none;font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none;padding:8px 10px;border-radius:8px;border:1px solid var(--line)}
+.adlink:hover,.adlink:focus-visible{border-color:var(--accent)}
+.adbtn{display:inline-block;margin-top:10px;background:var(--accent);color:var(--panel);font-weight:600;font-size:14px;text-decoration:none;padding:9px 14px;border-radius:9px}
+.adbtn:hover{filter:brightness(1.08)}
+.item{all:unset;cursor:pointer;display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;padding:10px;border-radius:10px;border:1px solid transparent}
+.item:hover{background:var(--bg)}
+.item:focus-visible{outline:2px solid var(--accent)}
+.item.active{border-color:var(--accent);background:var(--bg)}
+.badge{width:52px;height:40px;border-radius:9px;color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;line-height:1}
+.badge small{font-size:10px;font-weight:500;opacity:.9}
+.item b{display:block;font-size:14px}
+.item span{font-size:12.5px;color:var(--muted)}
+.detail{padding:4px 20px 24px;border-top:1px solid var(--line)}
+.detail h2{font-size:18px;margin:16px 0 2px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.fact{background:var(--bg);border-radius:8px;padding:8px 10px}
+.fact div{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.fact strong{font-size:15px}
+.commute{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.commute .fact strong{font-size:20px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.links a{font-size:13px;color:var(--accent);text-decoration:none;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.links a:hover{border-color:var(--accent)}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin:18px 0 6px}
+ul.pc{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px}
+ul.pc li{padding:7px 10px;border-radius:8px;font-size:14px}
+ul.pros li{background:var(--good-bg)} ul.pros li::before{content:"+ ";font-weight:700;color:var(--good)}
+ul.cons li{background:var(--bad-bg)} ul.cons li::before{content:"– ";font-weight:700;color:var(--bad)}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.auto{font-size:11px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted);vertical-align:middle}
+.empty{color:var(--muted);padding:14px 20px;font-size:14px}
+footer{margin-top:auto;padding:12px 20px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+code{background:var(--bg);padding:1px 5px;border-radius:4px}
+.pin{color:#fff;font:700 12px/1 -apple-system,sans-serif;border-radius:14px;padding:6px 7px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);white-space:nowrap;text-align:center}
+.pin.sel{transform:scale(1.25);outline:3px solid var(--accent)}
+.destpin{background:var(--dest);color:var(--panel);font:700 12px/1 sans-serif;border-radius:6px;padding:6px 8px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.legend{display:flex;gap:10px;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr;grid-template-rows:45vh 1fr}
+  #map{grid-row:1} aside{grid-row:2;border-right:0;border-top:1px solid var(--line)}
+  .facts{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <header>
+      <h1>House shortlist</h1>
+      <div class="sub" id="sub"></div>
+      <div class="legend"><span><i style="background:var(--fast)"></i>≤ 33 min</span><span><i style="background:var(--mid)"></i>34–39 min</span><span><i style="background:var(--slow)"></i>40+ min</span><span>by car to work</span></div>
+    </header>
+    <div class="list" id="list" role="list"></div>
+    <div class="detail" id="detail" aria-live="polite"><p class="empty">Click a house on the map or in the list to see the commute, pros and cons.</p></div>
+    <footer id="foot"></footer>
+  </aside>
+  <div id="map"></div>
+</div>
+<script>
+const D = window.HOUSE_DATA || {houses: []};
+const dest = D.destination;
+const houses = D.houses.filter(h => !h.removed && h.lat)
+  .sort((a, b) => (a.travel?.car?.min ?? 999) - (b.travel?.car?.min ?? 999));
+const site = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return "listing"; } };
+const kr = n => n == null ? "–" : n.toLocaleString("da-DK") + " kr";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const color = m => m == null ? "#888" : m <= 33 ? "var(--fast)" : m < 40 ? "var(--mid)" : "var(--slow)";
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v.slice(4, -1)).trim() || v;
+
+document.getElementById("sub").textContent =
+  `${houses.length} houses from the “bol” bookmarks · commute to ${dest.name}`;
+document.getElementById("foot").innerHTML =
+  `Updated ${esc(D.updated)}. Car times from OpenStreetMap routing without traffic – add ~5–10 min at rush hour. ` +
+  `Listing details come from the linked ads – prices may have changed since.`;
+
+const map = L.map("map", {zoomControl: true});
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 18, attribution: "&copy; OpenStreetMap contributors"}).addTo(map);
+L.marker([dest.lat, dest.lon], {icon: L.divIcon({className: "", iconSize: null, html: `<div class="destpin">★ Work · Katrinebjergvej 115</div>`, iconAnchor: [12, 14]}), zIndexOffset: 1000})
+  .addTo(map);
+
+const markers = new Map(); let routeLine = null; let current = null; let routeReq = 0;
+houses.forEach((h, i) => {
+  const m = h.travel?.car?.min;
+  const icon = sel => L.divIcon({className: "", iconSize: null, iconAnchor: [18, 14],
+    html: `<div class="pin${sel ? " sel" : ""}" style="background:${css(color(m))}">${m ?? "?"}′</div>`});
+  const mk = L.marker([h.lat, h.lon], {icon: icon(false), title: h.address, keyboard: true}).addTo(map);
+  mk._mkIcon = icon;
+  mk.on("click", () => select(h));
+  markers.set(h.url, mk);
+
+  const row = document.createElement("div");
+  row.className = "row"; row.setAttribute("role", "listitem");
+  const li = document.createElement("button");
+  li.className = "item"; li.dataset.url = h.url;
+  li.innerHTML = `<div class="badge" style="background:${color(m)}"><div>${m ?? "?"}<small> min</small></div></div>
+    <div><b>${esc(h.address)}</b><span>${kr(h.price)} · ${h.size ?? "?"} m² · ${h.rooms ?? "?"} rooms · label ${esc(h.energy ?? "?")}</span></div>`;
+  li.onclick = () => select(h, true);
+  const ad = document.createElement("a");
+  ad.className = "adlink"; ad.href = h.url; ad.target = "_blank"; ad.rel = "noopener";
+  ad.textContent = "Ad ↗"; ad.setAttribute("aria-label", `Open the ad for ${h.address} on ${site(h.url)}`);
+  row.append(li, ad);
+  document.getElementById("list").append(row);
+});
+const all = houses.map(h => [h.lat, h.lon]).concat([[dest.lat, dest.lon]]);
+map.fitBounds(all, {padding: [40, 40]});
+
+async function drawRoute(h) {
+  const id = ++routeReq;
+  if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
+  const straight = [[h.lat, h.lon], [dest.lat, dest.lon]];
+  let pts = straight;
+  try {
+    const r = await fetch(`https://routing.openstreetmap.de/routed-car/route/v1/driving/${h.lon},${h.lat};${dest.lon},${dest.lat}?overview=full&geometries=geojson`);
+    const j = await r.json();
+    if (j.code === "Ok") pts = j.routes[0].geometry.coordinates.map(([x, y]) => [y, x]);
+  } catch (e) { /* offline: keep straight line */ }
+  if (id !== routeReq) return;           // a newer click won
+  routeLine = L.polyline(pts, {color: css("var(--accent)"), weight: 5, opacity: .85, dashArray: pts === straight ? "6 8" : null}).addTo(map);
+  map.fitBounds(routeLine.getBounds(), {padding: [40, 40]});
+}
+
+function select(h, fromList) {
+  if (current) markers.get(current.url).setIcon(markers.get(current.url)._mkIcon(false));
+  current = h;
+  markers.get(h.url).setIcon(markers.get(h.url)._mkIcon(true));
+  document.querySelectorAll(".item").forEach(el => el.classList.toggle("active", el.dataset.url === h.url));
+  const car = h.travel?.car, bike = h.travel?.bike;
+  const ppm = h.price && h.size ? Math.round(h.price / h.size).toLocaleString("da-DK") + " kr" : "–";
+  const from = encodeURIComponent(h.address), to = encodeURIComponent(dest.name);
+  const li = arr => (arr || []).map(x => `<li>${esc(x)}</li>`).join("");
+  document.getElementById("detail").innerHTML = `
+    <h2>${esc(h.address)}</h2>
+    <div class="sub">${esc(h.type || "House")}${h.curated ? "" : ' <span class="auto">auto-generated notes</span>'}</div>
+    <a class="adbtn" href="${esc(h.url)}" target="_blank" rel="noopener">See the ad on ${esc(site(h.url))} ↗</a>
+    <h3>Commute to Katrinebjergvej 115</h3>
+    <div class="commute">
+      <div class="fact"><div>🚗 Car</div><strong>${car ? car.min + " min" : "–"}</strong> <span class="sub">${car ? car.km + " km" : ""}</span></div>
+      <div class="fact"><div>🚲 Bike</div><strong>${bike ? (bike.min >= 60 ? Math.floor(bike.min/60) + " h " + (bike.min%60) + " min" : bike.min + " min") : "–"}</strong> <span class="sub">${bike ? bike.km + " km" : ""}</span></div>
+    </div>
+    <div class="links">
+      <a href="https://www.google.com/maps/dir/?api=1&origin=${from}&destination=${to}&travelmode=transit" target="_blank" rel="noopener">🚌 Public transport (Google Maps)</a>
+      <a href="https://www.google.com/maps/dir/?api=1&origin=${from}&destination=${to}&travelmode=driving" target="_blank" rel="noopener">🚗 Live traffic</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><div>Price</div><strong>${kr(h.price)}</strong></div>
+      <div class="fact"><div>Per m²</div><strong>${ppm}</strong></div>
+      <div class="fact"><div>Monthly</div><strong>${kr(h.monthly)}</strong></div>
+      <div class="fact"><div>Size</div><strong>${h.size ?? "–"} m²${h.basement ? ` <span class="sub">+${h.basement} cellar</span>` : ""}</strong></div>
+      <div class="fact"><div>Plot</div><strong>${h.plot ? h.plot.toLocaleString("da-DK") + " m²" : "–"}</strong></div>
+      <div class="fact"><div>Rooms</div><strong>${h.rooms ?? "–"}</strong></div>
+      <div class="fact"><div>Built</div><strong>${esc(h.year ?? "–")}</strong></div>
+      <div class="fact"><div>Energy</div><strong>${esc(h.energy ?? "–")}</strong></div>
+    </div>
+    <h3 style="color:var(--good)">Pros</h3><ul class="pc pros">${li(h.pros) || "<li>None noted</li>"}</ul>
+    <h3 style="color:var(--bad)">Cons</h3><ul class="pc cons">${li(h.cons) || "<li>None noted</li>"}</ul>
+    ${h.curated ? "" : `<p class="note">Notes for this house were generated from the listing numbers. Ask Claude to read the listing and write proper pros/cons.</p>`}`;
+  drawRoute(h);
+  if (fromList && window.matchMedia("(max-width:760px)").matches) window.scrollTo(0, 0);
+  else document.getElementById("detail").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+}
+if (!houses.length) document.getElementById("detail").innerHTML = '<p class="empty">No houses yet – run <code>python3 update.py</code>.</p>';
+</script>
+</body>
+</html>
