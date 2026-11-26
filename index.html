@@ -157,7 +157,8 @@ async function drawRoute(h) {
   } catch (e) { /* offline: keep straight line */ }
   if (id !== routeReq) return;           // a newer click won
   routeLine = L.polyline(pts, {color: css("var(--accent)"), weight: 5, opacity: .85, dashArray: pts === straight ? "6 8" : null}).addTo(map);
-  map.fitBounds(routeLine.getBounds(), {padding: [40, 40]});
+  map.invalidateSize();                  // container may have been resized since load
+  map.fitBounds(routeLine.getBounds(), {padding: [40, 40], maxZoom: 13});
 }
 
 function select(h, fromList) {
