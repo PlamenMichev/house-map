@@ -58,6 +58,12 @@ ul.pc{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:
 ul.pc li{padding:7px 10px;border-radius:8px;font-size:14px}
 ul.pros li{background:var(--good-bg)} ul.pros li::before{content:"+ ";font-weight:700;color:var(--good)}
 ul.cons li{background:var(--bad-bg)} ul.cons li::before{content:"– ";font-weight:700;color:var(--bad)}
+.rep-sum{font-size:14px;margin:0 0 8px;line-height:1.45}
+ul.rep li{background:var(--bg);border:1px solid var(--line);line-height:1.4}
+.sev{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-inline-end:4px;color:#fff;background:var(--muted)}
+.sev-critical{background:var(--slow)} .sev-serious{background:var(--mid)} .sev-electrical{background:var(--dest)}
+.sev-note{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.rep-docs{margin-top:8px}
 .note{font-size:12px;color:var(--muted);margin-top:8px}
 .auto{font-size:11px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted);vertical-align:middle}
 .empty{color:var(--muted);padding:14px 20px;font-size:14px}
@@ -97,6 +103,17 @@ const houses = D.houses.filter(h => !h.removed && h.lat)
 const site = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return "listing"; } };
 const kr = n => n == null ? "–" : n.toLocaleString("da-DK") + " kr";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SEV = {CRITICAL: "Critical", SERIOUS: "Serious", MINOR: "Minor", ELECTRICAL: "Electrical", NOTE: "Note"};
+const repairsHtml = r => {
+  if (!r) return "";
+  const items = (r.items || []).map(([s, t]) =>
+    `<li><span class="sev sev-${esc(s.toLowerCase())}">${esc(SEV[s] || s)}</span> ${esc(t)}</li>`).join("");
+  const docs = (r.docs || []).map(d => `<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a>`).join("");
+  return `<h3>Condition report</h3><p class="rep-sum">${esc(r.summary)}</p>
+    ${items ? `<ul class="pc rep">${items}</ul>` : ""}
+    ${docs ? `<div class="links rep-docs">${docs}</div>` : ""}
+    <p class="note">Checked ${esc(r.checked || "")}.</p>`;
+};
 const color = m => m == null ? "#888" : m <= 33 ? "var(--fast)" : m < 40 ? "var(--mid)" : "var(--slow)";
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v.slice(4, -1)).trim() || v;
 
@@ -195,6 +212,7 @@ function select(h, fromList) {
     </div>
     <h3 style="color:var(--good)">Pros</h3><ul class="pc pros">${li(h.pros) || "<li>None noted</li>"}</ul>
     <h3 style="color:var(--bad)">Cons</h3><ul class="pc cons">${li(h.cons) || "<li>None noted</li>"}</ul>
+    ${repairsHtml(h.repairs)}
     ${h.curated ? "" : `<p class="note">Notes for this house were generated from the listing numbers. Ask Claude to read the listing and write proper pros/cons.</p>`}`;
   drawRoute(h);
   if (fromList && window.matchMedia("(max-width:760px)").matches) window.scrollTo(0, 0);
