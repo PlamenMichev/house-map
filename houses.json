@@ -8740,7 +8740,7 @@
       "year": "1973",
       "energy": "B",
       "monthly": 1692,
-      "address": "Stenløkkeparken 6, Hylke, 8660",
+      "address": "Stenløkkeparken 6, Hylke, 8660 Skanderborg",
       "blurb": "Villa til Salg på Stenløkkeparken 6, Hylke. Se boligens billeder, plantegning, salgsopstilling, rapporter og nabolag hos danbolig",
       "lat": 55.990442,
       "lon": 9.937429,
@@ -8755,10 +8755,20 @@
         }
       },
       "pros": [
-        "Good energy label B – low heating bills"
+        "Report: only 2 critical items, both cheap (window joint sealing; drain the heater's safety-valve overflow)",
+        "Heat pump heating, energy label B – ~4,500 kWh electricity a year (seller)",
+        "New roof 2019, attic insulated 2025, bathroom refitted 2025",
+        "123 m², 3 bedrooms + big living/kitchen room, 790 m² plot, 38 m² carport + shed",
+        "Cheapest monthly cost on the list: ~7,400 kr net mortgage + 1,692 owner costs"
       ],
-      "cons": [],
-      "curated": false,
+      "cons": [
+        "Kitchen is older – likely the first thing you'd want to update",
+        "Report: rotting fascia board to the south and worn front door (seller says a new door is ordered)",
+        "Report: crawl-space vents too close to the ground; some brick spalling on the south gable",
+        "Electrical report: 7 small faults incl. shock risk (loose sockets, flexible cable used as fixed wiring)",
+        "~31 min / 36 km drive; Hylke is a small village (shops in Skanderborg/Galten)"
+      ],
+      "curated": true,
       "added": "2026-11-27",
       "route": [
         [
@@ -10073,7 +10083,62 @@
           56.17423,
           10.18371
         ]
-      ]
+      ],
+      "type": "Villa",
+      "repairs": {
+        "status": "report",
+        "summary": "Condition report: 2 critical, 4 serious, 6 minor. Criticals are cheap fixes: worn joints around a south window, and the heating/water safety-valve overflow isn't led to a drain. Serious: rotting fascia (south), front door decaying (seller has ordered a new one), crawl-space vents too low, brick spalling on the south gable. Electrical: 7 faults, mostly loose sockets and unlabelled fuse board. Energy label suggests solar (55,000 kr, saves 3,700 kr/yr).",
+        "items": [
+          [
+            "CRITICAL",
+            "Joints around south window broken down – water risk. Reseal (cheap)."
+          ],
+          [
+            "CRITICAL",
+            "Safety-valve overflow on heating/water not led to a drain. Plumber fix (cheap)."
+          ],
+          [
+            "SERIOUS",
+            "Fascia board rotting to the south."
+          ],
+          [
+            "SERIOUS",
+            "Front door decaying – seller says a new one is ordered."
+          ],
+          [
+            "SERIOUS",
+            "Crawl-space vents too close to / partly under the ground."
+          ],
+          [
+            "SERIOUS",
+            "Some spalling brickwork on the south gable."
+          ],
+          [
+            "ELECTRICAL",
+            "Electrical report: 7 faults (loose sockets, unlabelled board, flexible cable as fixed wiring, open ceiling boxes)."
+          ]
+        ],
+        "checked": "2026-11-27",
+        "docs": [
+          {
+            "title": "Salgsopstilling",
+            "url": "https://danbolig.mindworking.eu/api/Public/Documents/c2f2b6e0-e39f-448c-8a83-f8d427181eda"
+          },
+          {
+            "title": "Tilstandsrapport",
+            "url": "https://danbolig.mindworking.eu/api/Public/Documents/3df40c45-0592-4233-87eb-cd0198feaa55"
+          },
+          {
+            "title": "Energimærke",
+            "url": "https://danbolig.mindworking.eu/api/Public/Documents/e588a914-d81b-4612-b0ea-51924410d8a7"
+          },
+          {
+            "title": "Elinstallationsrapport",
+            "url": "https://danbolig.mindworking.eu/api/Public/Documents/e48d9d31-8cb1-4ed2-81ff-fc0426fbaa97"
+          }
+        ]
+      },
+      "liked": true
     },
     {
       "url": "https://www.lokalbolig.dk/bolig/villa/randers-sv/8940/b%C3%A6kvejen-7/73-X0000617",
@@ -10084,7 +10149,7 @@
       "year": "1981",
       "energy": "C",
       "monthly": 1604,
-      "address": "Bækvejen 7, 8940 Randers SV",
+      "address": "Bækvejen 7, Haslund, 8940 Randers SV",
       "blurb": "Bækvejen 7, 8940 Randers SV. Villa på 128 m² med 5 værelser. Kontantpris 1.895.000 kr.",
       "lat": 56.414874,
       "lon": 10.016552,
@@ -10098,9 +10163,20 @@
           "km": 31.8
         }
       },
-      "pros": [],
-      "cons": [],
-      "curated": false,
+      "pros": [
+        "Report: no critical damage – best report on the list (0 critical, 2 serious, 5 minor)",
+        "Kitchen-family room as the heart of the house, bedrooms in a separate wing",
+        "128 m², 5 rooms, 700 m² plot with south-facing terrace",
+        "Quiet road in Haslund, ~29 min / 35 km drive"
+      ],
+      "cons": [
+        "Gas heating (~12,200 kr/yr actual) – the energy label suggests an air-to-water heat pump (128,000 kr, saves 9,600 kr/yr)",
+        "Most expensive of the three: 1,895,000 kr",
+        "Electrical report: 13 faults incl. fire and shock risk (unearthed lamp/dryer, open board entries, cracked socket box)",
+        "Report: soil too high against the wall by the driveway; loose floor tiles under the bathroom sink",
+        "Report: dried cleaning slurry in the attic may contain asbestos – don't touch, ask before any attic work"
+      ],
+      "curated": true,
       "added": "2026-11-27",
       "route": [
         [
@@ -11299,7 +11375,58 @@
           56.17423,
           10.18371
         ]
-      ]
+      ],
+      "type": "Villa",
+      "repairs": {
+        "status": "report",
+        "summary": "Condition report: 0 critical, 2 serious, 5 minor. Serious: soil too high against the wall by the driveway; loose floor tiles under the bathroom sink. Minor: early wear on roof sheets, cracked cladding, loose stair tile, drain riser frames not approved, possible asbestos in old roof-cleaning slurry in the attic. Electrical: 13 faults incl. fire/shock risk – budget an electrician (typically 5–15k kr). Energy label C, gas heating.",
+        "items": [
+          [
+            "SERIOUS",
+            "Soil too high against the outer wall near the driveway."
+          ],
+          [
+            "SERIOUS",
+            "Loose floor tiles under the bathroom sink – may spread."
+          ],
+          [
+            "MINOR",
+            "Roof sheets: early wear along edges (both sides)."
+          ],
+          [
+            "MINOR",
+            "Dried roof-cleaning slurry in the attic may contain asbestos – avoid contact."
+          ],
+          [
+            "ELECTRICAL",
+            "Electrical report: 13 faults incl. fire and shock risk."
+          ],
+          [
+            "NOTE",
+            "Energy label C: heat pump suggested (128,000 kr → saves 9,600 kr/yr)."
+          ]
+        ],
+        "checked": "2026-11-27",
+        "docs": [
+          {
+            "title": "Energimærke",
+            "url": "https://lokalbolig.mindworking.eu/api/Public/Documents/722c580a-fa23-4a5c-935b-4d1c9f5fd0b7"
+          },
+          {
+            "title": "Tilstandsrapport",
+            "url": "https://lokalbolig.mindworking.eu/api/Public/Documents/5b900d1e-03ba-466f-8965-31239c0ac4b5"
+          },
+          {
+            "title": "Elrapport",
+            "url": "https://lokalbolig.mindworking.eu/api/Public/Documents/91762f26-85db-4228-b414-2e3ed88062a9"
+          },
+          {
+            "title": "Salgsopstilling",
+            "url": "https://lokalbolig.mindworking.eu/api/Public/Documents/4390cc30-96bd-4b63-8585-f5fda05a423d"
+          }
+        ]
+      },
+      "liked": true
     },
     {
       "url": "https://hellegade.dk/ejendom/platanvej-92--8930-randers-noe____dc095c72-40b1-44c6-8506-a10b8ccd5771",
@@ -11322,14 +11449,20 @@
           "km": 38.9
         }
       },
-      "pros": [],
-      "cons": [
-        "Pricey per m²: 17.7k kr/m²",
-        "Compact: 96 m²",
-        "Small plot: 294 m²",
-        "Only 3 rooms"
+      "pros": [
+        "Move-in ready: new kitchen-family room, renovated bathroom with underfloor heating, all windows and outer doors replaced",
+        "Energy label B, district heating ~7,600 kr/yr",
+        "Electrical report: just 1 item to check (box behind the bathroom mirror lamp)",
+        "Covered terrace, enclosed low-maintenance garden, carport + shed",
+        "Randers NØ – town life, shops and schools nearby"
       ],
-      "curated": false,
+      "cons": [
+        "Report: 1 critical – roof underlay leaks at roof penetrations. Get a roofer quote before bidding",
+        "Report: 5 serious – flat window sills, no ventilation behind facade boards, uninsulated vent duct in the attic, crooked drain, sagging door",
+        "Compact: 96 m², 3 rooms, 294 m² plot; no garage for a gym",
+        "~35 min / 40 km drive – the longest commute of the three"
+      ],
+      "curated": true,
       "added": "2026-11-27",
       "route": [
         [
@@ -12400,8 +12533,60 @@
           56.17423,
           10.18371
         ]
-      ]
+      ],
+      "type": "Terraced house",
+      "energy": "B",
+      "repairs": {
+        "status": "report",
+        "summary": "Condition report: 1 critical, 5 serious, 3 minor. Critical: roof underlay leaks at roof penetrations (water risk – roofer job). Serious: window sills nearly flat, no ventilation at the bottom of the facade boards, uninsulated extraction duct in the attic, crooked/badly joined drain in the utility room, a door that sags. Electrical: 1 item to check. Energy label B; suggestion: more loft insulation (14,400 kr).",
+        "items": [
+          [
+            "CRITICAL",
+            "Roof underlay leaks at roof penetrations – water damage risk."
+          ],
+          [
+            "SERIOUS",
+            "Window sills almost flat – water can sit and get behind."
+          ],
+          [
+            "SERIOUS",
+            "No ventilation at bottom of facade boards."
+          ],
+          [
+            "SERIOUS",
+            "Extraction duct not insulated in the attic (condensation risk)."
+          ],
+          [
+            "SERIOUS",
+            "Drain crooked and not joined properly (little water on floor)."
+          ],
+          [
+            "SERIOUS",
+            "A door sags and is hard to close."
+          ]
+        ],
+        "checked": "2026-11-27",
+        "docs": [
+          {
+            "title": "Salgsopstilling - Platanvej 92, 8930 Randers NØ",
+            "url": "https://api.prod.realequity.dk/api/blobs/v2/datanodes/b95713c0-326a-40b3-8e99-e48afe1c769f"
+          },
+          {
+            "title": "Elinstallationsrapport",
+            "url": "https://api.prod.realequity.dk/api/blobs/v2/datanodes/b38c446c-b6fa-49e3-9696-5c6b8aa743da"
+          },
+          {
+            "title": "Tilstandsrapport",
+            "url": "https://api.prod.realequity.dk/api/blobs/v2/datanodes/aff12959-804a-4f8e-bb3c-28a8d8415451"
+          },
+          {
+            "title": "Energimærkningsrapport",
+            "url": "https://api.prod.realequity.dk/api/blobs/v2/datanodes/a6cada57-289f-4d81-8a80-b89a9b197148"
+          }
+        ]
+      },
+      "liked": true
     }
   ],
-  "updated": "2026-11-27 00:52"
+  "updated": "2026-11-27 00:54"
 }
