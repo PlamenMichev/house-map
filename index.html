@@ -14,9 +14,11 @@
   --fast:#1f7a4c; --mid:#c98a12; --slow:#b3412e; --dest:#24324a;
 }
 @media (prefers-color-scheme: dark){
-  :root{--bg:#14161a; --panel:#1c1f24; --ink:#e8e6e1; --muted:#9aa0a8; --line:#2c3037;
-  --accent:#6fc2a8; --good:#7fd1a2; --good-bg:#1b2c23; --bad:#f09a88; --bad-bg:#33201c; --dest:#c9d3e6;}
+  :root:not([data-theme="light"]){--bg:#14161a; --panel:#1c1f24; --ink:#e8e6e1; --muted:#9aa0a8; --line:#2c3037;
+  --accent:#6fc2a8; --good:#7fd1a2; --good-bg:#1b2c23; --bad:#f09a88; --bad-bg:#33201c; --dest:#c9d3e6; color-scheme:dark}
 }
+:root[data-theme="dark"]{--bg:#14161a; --panel:#1c1f24; --ink:#e8e6e1; --muted:#9aa0a8; --line:#2c3037;
+  --accent:#6fc2a8; --good:#7fd1a2; --good-bg:#1b2c23; --bad:#f09a88; --bad-bg:#33201c; --dest:#c9d3e6; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
 .app{display:grid;grid-template-columns:380px 1fr;height:100%}
@@ -104,9 +106,16 @@ document.getElementById("foot").innerHTML =
   `Updated ${esc(D.updated)}. Car times from OpenStreetMap routing without traffic – add ~5–10 min at rush hour. ` +
   `Listing details come from the linked ads – prices may have changed since.`;
 
-const map = L.map("map", {zoomControl: true});
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 18, attribution: "&copy; OpenStreetMap contributors"}).addTo(map);
+const T = window.MAP_TILES;  // set only in the shared version: map images bundled in the page
+const map = L.map("map", {zoomControl: true, minZoom: T ? T.minZoom : 3, maxZoom: T ? T.maxZoom : 18,
+  maxBounds: T ? T.bounds : null, maxBoundsViscosity: 0.8});
+if (T) {
+  const Bundled = L.TileLayer.extend({getTileUrl: c => T.tiles[`${c.z}/${c.x}/${c.y}`] || T.blank});
+  new Bundled("", {minZoom: T.minZoom, maxZoom: T.maxZoom, attribution: "&copy; OpenStreetMap contributors"}).addTo(map);
+} else {
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 18, attribution: "&copy; OpenStreetMap contributors"}).addTo(map);
+}
 L.marker([dest.lat, dest.lon], {icon: L.divIcon({className: "", iconSize: null, html: `<div class="destpin">★ Work · Katrinebjergvej 115</div>`, iconAnchor: [12, 14]}), zIndexOffset: 1000})
   .addTo(map);
 
@@ -140,8 +149,8 @@ async function drawRoute(h) {
   const id = ++routeReq;
   if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
   const straight = [[h.lat, h.lon], [dest.lat, dest.lon]];
-  let pts = straight;
-  try {
+  let pts = h.route?.length ? h.route : straight;
+  if (pts === straight) try {
     const r = await fetch(`https://routing.openstreetmap.de/routed-car/route/v1/driving/${h.lon},${h.lat};${dest.lon},${dest.lat}?overview=full&geometries=geojson`);
     const j = await r.json();
     if (j.code === "Ok") pts = j.routes[0].geometry.coordinates.map(([x, y]) => [y, x]);

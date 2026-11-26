@@ -176,6 +176,19 @@ def route(profile, lat, lon):
     return {"min": round(leg["duration"] / 60), "km": round(leg["distance"] / 1000, 1)}
 
 
+def route_shape(lat, lon, max_points=250):
+    """Driving route as [[lat, lon], ...], thinned so it can be embedded in the page."""
+    u = (f"https://routing.openstreetmap.de/routed-car/route/v1/driving/"
+         f"{lon},{lat};{DEST['lon']},{DEST['lat']}?overview=full&geometries=geojson")
+    r = json.loads(get(u, ua=UA_API))
+    if r.get("code") != "Ok":
+        return None
+    pts = r["routes"][0]["geometry"]["coordinates"]
+    step = max(1, len(pts) // max_points)
+    pts = pts[::step] + ([pts[-1]] if (len(pts) - 1) % step else [])
+    return [[round(y, 5), round(x, 5)] for x, y in pts]
+
+
 # ---------------------------------------------------------------- pros/cons
 def auto_pros_cons(h):
     pros, cons = [], []
@@ -261,6 +274,11 @@ def main():
             h["removed"] = True
         elif not h.get("curated"):
             h["pros"], h["cons"] = auto_pros_cons(h)
+        if h.get("lat") and not h.get("route") and not h.get("removed"):
+            try:
+                h["route"] = route_shape(h["lat"], h["lon"])
+            except Exception as e:
+                print(f"  ! route shape failed for {h.get('address')}: {e}")
     data["houses"] = list({h["url"]: h for h in data["houses"]}.values())
     data["updated"] = time.strftime("%Y-%m-%d %H:%M")
     DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2))
@@ -276,6 +294,8 @@ def main():
 def publish():
     """Commit houses.js/houses.json and push, so GitHub Pages updates."""
     git = lambda *a: subprocess.run(["git", "-C", str(HERE), *a], capture_output=True, text=True)
+    if not git("remote").stdout.strip():
+        return  # no GitHub remote set up: nothing to push
     git("add", "houses.js", "houses.json", "index.html", "update.py")
     if git("diff", "--cached", "--quiet").returncode == 0:
         print("Published site already up to date.")
