@@ -2664,8 +2664,7 @@
         }
       },
       "pros": [
-        "Report: 4 kW solar panels (2022) on top of the A2010 energy label",
-        "Top energy label A2010",
+        "Report: 4 kW solar panels (2022)",
         "Move-in ready, 144 m² over two floors with field views",
         "3 bedrooms + landing usable as office / 4th bedroom, guest toilet",
         "45 m² carport with insulated 3-room shed (workshop/hobby)",
@@ -2673,6 +2672,7 @@
       ],
       "cons": [
         "Report: condition report not ready yet. Wait for it before bidding",
+        "Report: energy label mismatch – listing says A2010, but the 2023 energy-label report says D (district heating ~18,900 kr/yr). Ask the agent",
         "~34 min / 40 km drive each way",
         "Small village – shopping in Laurbjerg/Langå/Randers",
         "Built 1968; bedrooms upstairs"
@@ -4000,11 +4000,11 @@
       ],
       "repairs": {
         "status": "pending",
-        "summary": "Condition and electrical reports are still being prepared (the brochure says they'll be ready before a purchase agreement). The energy label is A2010, and the brochure lists a 4 kW solar installation from 2022. A greenhouse (~8 m²) isn't registered in BBR.",
+        "summary": "Condition and electrical reports are still being prepared (the brochure says they'll be ready before a purchase agreement). The listing says energy label A2010, but the 2023 energy-label report says D. The brochure lists a 4 kW solar installation from 2022. A greenhouse (~8 m²) isn't registered in BBR.",
         "items": [
           [
             "NOTE",
-            "Energy label: only one suggestion, attic insulation (10.000 kr, saves ~300 kr/yr). The house is already efficient."
+            "Energy-label report (2023): label D, district heating ~18,900 kr/yr. Only suggestion is attic insulation (10.000 kr, saves ~300 kr/yr)."
           ]
         ],
         "checked": "2026-11-26",
@@ -8732,5 +8732,5 @@
       }
     }
   ],
-  "updated": "2026-11-26 15:08"
+  "updated": "2026-11-26 16:36"
 }
