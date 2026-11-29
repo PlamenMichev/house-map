@@ -66,6 +66,15 @@ section{min-width:0}
 .mini b{display:block;margin:2px 0 4px}
 .mini b a{color:inherit;text-decoration:none} .mini b a:hover{text-decoration:underline}
 .mini p{margin:0;color:var(--muted)}
+.mini{display:flex;gap:12px;align-items:flex-start}
+.mini .thumb{flex:0 0 96px;width:96px;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:var(--line);display:block}
+.mini .thumb img,.sbthumb img,.reqthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.mini .txt{min-width:0}
+.sbhouse{display:flex;gap:10px;align-items:center}
+.sbthumb{flex:0 0 72px;width:72px;aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:var(--line);display:block}
+.sbhouse>div{min-width:0}
+.reqthumb{float:inline-start;width:84px;aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:var(--line);margin-inline-end:10px;margin-block-end:4px}
+#reqlist li{overflow:hidden}
 
 /* scoreboard */
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
@@ -76,7 +85,7 @@ th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:3p
 th button:hover{color:var(--ink)} th button:focus-visible{outline:2px solid var(--accent)}
 th button[aria-sort="descending"]{color:var(--ink)}
 th button[aria-sort="descending"]::after{content:"▾"}
-td.house{text-align:start;min-width:220px}
+td.house{text-align:start;min-width:270px}
 td.house a{color:var(--ink);font-weight:600;text-decoration:none}
 td.house a:hover{text-decoration:underline}
 td.house small{display:block;color:var(--muted);font-size:12px}
@@ -191,6 +200,7 @@ footer{color:var(--muted);font-size:12.5px;padding:40px 0 32px}
   const kr = n => n == null ? '–' : (n / 1e6).toFixed(n % 1e5 ? 3 : 2).replace(/0+$/, '').replace(/\.$/, '') + 'M kr';
   const img = r => r.image ? r.image.replace('1440x960', '600x400') : '';
   const slug = r => 'h-' + r.id.slice(0, 8);
+  const thumb = (r, cls) => img(r) ? `<a class="${cls}" href="#${slug(r)}" tabindex="-1" aria-hidden="true"><img src="${esc(img(r))}" alt="" width="600" height="400" loading="lazy"></a>` : '';
   const short = a => a.split(',')[0];
   const place = a => { const p = a.split(','); return p.slice(1).join(',').trim(); };
 
@@ -231,7 +241,7 @@ footer{color:var(--muted);font-size:12.5px;padding:40px 0 32px}
 
   const mini = (tag, items) => items.map(w => {
     const r = byId(w.id); if (!r) return '';
-    return `<div class="mini"><div class="tag">${tag}</div><b><a href="#${slug(r)}">${esc(short(r.address))}</a> <span style="color:var(--muted);font-weight:500">· #${r.rank}</span></b><p>${esc(w.why)}</p></div>`;
+    return `<div class="mini">${thumb(r, 'thumb')}<div class="txt"><div class="tag">${tag}</div><b><a href="#${slug(r)}">${esc(short(r.address))}</a> <span style="color:var(--muted);font-weight:500">· #${r.rank}</span></b><p>${esc(w.why)}</p></div></div>`;
   }).join('');
   document.getElementById('minis').innerHTML =
     mini('Honourable mention', V.honourable || []) +
@@ -239,7 +249,7 @@ footer{color:var(--muted);font-size:12.5px;padding:40px 0 32px}
   document.getElementById('fallen').innerHTML = mini('Fallen', V.fallen || []) + mini('On thin ice', V.on_thin_ice || []);
   document.getElementById('reqlist').innerHTML = (V.request_order || []).map(w => {
     const r = byId(w.id); if (!r) return '';
-    return `<li><b><a href="${esc(r.ad)}" target="_blank" rel="noopener">${esc(short(r.address))}</a></b> <span>· ${esc(r.realtor || '')}</span><br><span>${esc(w.why)}</span></li>`;
+    return `<li>${thumb(r, 'reqthumb')}<b><a href="${esc(r.ad)}" target="_blank" rel="noopener">${esc(short(r.address))}</a></b> <span>· ${esc(r.realtor || '')}</span><br><span>${esc(w.why)}</span></li>`;
   }).join('');
 
   // scoreboard
@@ -256,7 +266,7 @@ footer{color:var(--muted);font-size:12.5px;padding:40px 0 32px}
       if (G.round === 1) d = '';
       const cls = crowns.has(r.id) ? 'crown' : fallen.has(r.id) ? 'fallen' : '';
       return `<tr class="${cls}"><td class="rank">${r.rank}${d}</td>
-        <td class="house"><a href="#${slug(r)}">${esc(short(r.address))}</a><small>${esc(place(r.address))} · ${kr(r.price)}</small></td>
+        <td class="house"><div class="sbhouse">${thumb(r, 'sbthumb')}<div><a href="#${slug(r)}">${esc(short(r.address))}</a><small>${esc(place(r.address))} · ${kr(r.price)}</small></div></div></td>
         ${cats.map(c => { const v = r.scores[c.key]; const q = c.key === 'renovation' && !r.docs ? ' q' : ''; return `<td class="s"><span class="${q.trim()}" style="background:${shade(v)}">${v.toFixed(1)}</span></td>`; }).join('')}
         <td class="total">${r.overall.toFixed(1)}</td></tr>`;
     }).join('');
