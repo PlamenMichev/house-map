@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The House Arena</title>
+<script src="games.js"></script>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#fffdf9; --ink:#1f2328; --muted:#6b6f76; --line:#e4e0d8;
+  --accent:#1d5c4d; --good:#1f7a4c; --good-bg:#e7f4ec; --bad:#a33a2a; --bad-bg:#fbebe7;
+  --mid:#c98a12; --gold:#b8860b; --red:#b23a3a; --blue:#2f5f9f;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#14161a; --panel:#1c1f24; --ink:#e8e6e1; --muted:#9aa0a8; --line:#2c3037;
+  --accent:#6fc2a8; --good:#7fd1a2; --good-bg:#1b2c23; --bad:#f09a88; --bad-bg:#33201c; --mid:#e0b04a;
+  --gold:#e3b341; --red:#f08a7e; --blue:#8cb8ec; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#14161a; --panel:#1c1f24; --ink:#e8e6e1; --muted:#9aa0a8; --line:#2c3037;
+  --accent:#6fc2a8; --good:#7fd1a2; --good-bg:#1b2c23; --bad:#f09a88; --bad-bg:#33201c; --mid:#e0b04a;
+  --gold:#e3b341; --red:#f08a7e; --blue:#8cb8ec; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--line);background:var(--panel)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{font-weight:700;letter-spacing:-.01em}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.navlink{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.navlink:hover{border-color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.05;letter-spacing:-.03em;margin:8px 0 14px;text-wrap:balance}
+h2{font-size:clamp(20px,3vw,26px);letter-spacing:-.02em;margin:4px 0 0;line-height:1.15}
+h2:focus{outline:none}
+p{margin:0}
+.muted{color:var(--muted)}
+.btn{font:inherit;font-weight:700;font-size:15px;border-radius:999px;padding:11px 20px;border:1px solid var(--accent);background:var(--accent);color:var(--panel);cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+.btn[disabled]{opacity:.45;cursor:default}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+
+/* intro */
+.intro{padding:40px 0 20px}
+.intro .lead{font-size:17px;max-width:62ch;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:22px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.rule b{display:block;margin-bottom:2px}
+.lineup{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.lineup img{width:64px;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;display:block;background:var(--line)}
+
+/* progress */
+.progress{display:flex;align-items:center;gap:10px;padding:18px 0 4px;flex-wrap:wrap}
+.pips{display:flex;gap:4px;flex-wrap:wrap}
+.pip{width:14px;height:6px;border-radius:3px;background:var(--line)}
+.pip.done{background:var(--accent)} .pip.now{background:var(--mid)}
+.progress small{color:var(--muted);font-weight:600}
+
+/* fight */
+.fight{padding:6px 0 30px}
+.card-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch;margin-top:16px}
+.fighter{background:var(--panel);border:2px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;transition:border-color .3s, opacity .4s, transform .4s}
+.fighter.a{border-color:color-mix(in oklab,var(--red) 55%,var(--line))}
+.fighter.b{border-color:color-mix(in oklab,var(--blue) 55%,var(--line))}
+.fighter .ph{aspect-ratio:3/2;background:var(--line);position:relative}
+.fighter .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.seed{position:absolute;inset-block-start:8px;inset-inline-start:8px;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;color:#fff}
+.a .seed{background:var(--red)} .b .seed{background:var(--blue)}
+.fighter .body{padding:10px 12px 12px}
+.fighter h3{margin:0;font-size:16px;line-height:1.2;overflow-wrap:anywhere}
+.fighter .where{font-size:12.5px;color:var(--muted)}
+.fighter .tale{font-size:12.5px;color:var(--muted);margin-top:6px}
+.fighter.won{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold);transform:translateY(-3px)}
+.fighter.lost{opacity:.5}
+.fighter.lost .ph img{filter:grayscale(1)}
+.tally{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:84px}
+.tally .vs{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--muted)}
+.tally .num{font-size:clamp(32px,6vw,52px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.tally .num .ra{color:var(--red)} .tally .num .rb{color:var(--blue)}
+.tally .left{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+.bump{animation:bump .45s ease-out}
+@keyframes bump{40%{transform:scale(1.25)}}
+
+.rounds{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.rd{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rd.fresh{animation:pop .45s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.rd .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rd .cat{font-weight:800;font-size:14px}
+.rd .cat small{color:var(--muted);font-weight:600;margin-inline-end:6px}
+.rd .verdict{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.rd .verdict.a{color:var(--red)} .rd .verdict.b{color:var(--blue)} .rd .verdict.d{color:var(--muted)}
+.duel{display:grid;grid-template-columns:minmax(0,7.5em) 1fr 2.6em;gap:4px 8px;align-items:center;margin:8px 0 6px;font-size:13px}
+.duel .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.duel .n.win{color:var(--ink);font-weight:700}
+.duel .bar{height:9px;border-radius:99px;background:var(--bg);overflow:hidden}
+.duel .bar i{display:block;height:100%;border-radius:99px;transform-origin:left}
+.fresh .duel .bar i{animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+.fresh .hype{animation:pop .4s .7s ease-out both}
+.duel .bar.ba i{background:var(--red)} .duel .bar.bb i{background:var(--blue)}
+.duel .v{text-align:end;font-variant-numeric:tabular-nums;font-weight:700}
+@keyframes grow{from{transform:scaleX(0)}}
+.rd .say{font-size:14px}
+.rd .hype{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--mid);color:#1b1b1b;border-radius:6px;padding:2px 8px}
+
+.result{margin-top:16px;border-radius:14px;padding:16px 18px;background:var(--panel);border:2px solid var(--gold);animation:pop .5s ease-out both}
+.result .big{font-size:clamp(20px,3.4vw,28px);font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.result p{margin-top:6px}
+.upset{display:inline-block;background:var(--bad);color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:6px;padding:2px 8px;margin-bottom:6px}
+
+details.bracket{margin:6px 0 30px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+details.bracket summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.blist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px;font-size:13.5px}
+.blist li{display:flex;gap:8px;flex-wrap:wrap}
+.blist .st{color:var(--muted);min-width:8.5em}
+
+/* champion */
+.champ{padding:30px 0 40px;text-align:center;position:relative}
+.champ .eyebrow{color:var(--gold)}
+.champ h1{margin-inline:auto;max-width:18ch}
+.champ .photo{max-width:640px;margin:18px auto 0;border-radius:16px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 10px 40px rgb(0 0 0 / .18);aspect-ratio:3/2;background:var(--line);animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.champ .photo img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes rise{from{opacity:0;transform:scale(.92) translateY(20px)}}
+.champ .sub{max-width:62ch;margin:16px auto 0;color:var(--muted);font-size:16px}
+.path{list-style:none;padding:0;margin:22px auto 0;max-width:560px;display:grid;gap:6px;text-align:start}
+.path li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.path li span{color:var(--muted)}
+.take{max-width:640px;margin:22px auto 0;text-align:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.take b{display:block;margin-bottom:4px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.confetti i{position:absolute;top:-20px;width:8px;height:14px;border-radius:2px;opacity:.9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.drum{padding:70px 0;text-align:center}
+.drum .dots{font-size:44px;font-weight:900;letter-spacing:.3em;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+footer{color:var(--muted);font-size:12.5px;padding:10px 0 32px}
+
+@media (max-width:640px){
+  .card-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  .tally{grid-column:1 / -1;order:-1;flex-direction:row;gap:12px}
+  .fighter .tale{display:none}
+  .duel{grid-template-columns:minmax(0,6em) 1fr 2.4em}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .confetti{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">The House Arena<small id="roundline"></small></div>
+  <nav class="nav" aria-label="Pages"><a class="navlink" href="games.html">Scoreboard</a><a class="navlink" href="index.html">← Map</a></nav>
+</div></header>
+<main class="wrap" id="stage"></main>
+<div class="sr" aria-live="polite" id="live"></div>
+<div class="wrap"><footer id="foot"></footer></div>
+
+<script>
+(() => {
+  const G = window.GAMES;
+  const stage = document.getElementById('stage');
+  const live = document.getElementById('live');
+  if (!G) { stage.innerHTML = '<p style="padding:40px 0">No games data yet.</p>'; return; }
+  const V = G.verdict || {};
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const short = a => a.split(',')[0];
+  const town = a => { const p = a.split(',').map(s => s.trim()); return (p[p.length - 1] || '').replace(/^\d{4}\s*/, ''); };
+  const img = r => r.image ? r.image.replace('1440x960', '600x400') : '';
+  const kr = n => (n / 1e6).toFixed(2).replace(/0$/, '') + 'M';
+  const dist = n => n == null ? 'nothing within 3 km' : n < 1000 ? `${n} m` : `${(n / 1000).toFixed(1)} km`;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- The Judge: my verdict as an 8th round ----
+  const byId = id => G.rows.find(r => r.id.startsWith(id));
+  const judge = {};
+  const setJ = (list, score, label) => (list || []).forEach(w => { const r = byId(w.id); if (r) judge[r.id] = {score, label}; });
+  (V.winners || []).forEach(w => { const r = byId(w.id); if (r) judge[r.id] = {score: 11 - w.place, label: `my ${w.title.toLowerCase().replace(/^the /, '')} (#${w.place})`}; });
+  setJ(V.honourable, 7, 'an honourable mention');
+  if (V.algorithm_pick) setJ([V.algorithm_pick], 4, 'the pick I overruled');
+  setJ(V.on_thin_ice, 4, 'on thin ice');
+  setJ(V.fallen, 2, 'already fallen in my book');
+  const J = r => judge[r.id] || {score: 5, label: 'unranked by me'};
+
+  const cats = [...G.categories.map(c => ({key: c.key, name: c.name})), {key: 'judge', name: 'The Judge'}];
+  const val = (r, k) => k === 'judge' ? J(r).score : r.scores[k];
+
+  const line = (k, a, b) => {
+    const A = esc(short(a.address)), B = esc(short(b.address));
+    switch (k) {
+      case 'price': return `${A} costs ${kr(a.total_kr)} once you add my repair estimate. ${B} costs ${kr(b.total_kr)}.`;
+      case 'value': return `A square metre costs ${Math.round(a.total_kr / a.eff_m2).toLocaleString('da-DK')} kr at ${A}, against ${Math.round(b.total_kr / b.eff_m2).toLocaleString('da-DK')} kr at ${B}.`;
+      case 'renovation': return `${A}: ${a.docs ? 'report checked' : 'my guess, report locked'}, ~${a.extra_kr / 1000}k to spend. ${B}: ${b.docs ? 'report checked' : 'my guess, report locked'}, ~${b.extra_kr / 1000}k.`;
+      case 'resale': return `${esc(town(a.address))} villas list at ${a.zip_m2?.toLocaleString('da-DK') ?? '?'} kr/m² and ${A} has waited ${a.days_on_market} days. ${esc(town(b.address))}: ${b.zip_m2?.toLocaleString('da-DK') ?? '?'} kr/m², ${b.days_on_market} days.`;
+      case 'space': { const g = r => r.gym_m2 ? `${r.gym_m2} m² of garage/outbuilding` : 'no garage'; return `${A} brings ${g(a)} and ${a.rooms} rooms. ${B} answers with ${g(b)} and ${b.rooms} rooms.`; }
+      case 'distance': return `${A} is ${a.drive?.min} min from Katrinebjergvej. ${B} is ${b.drive?.min} min.`;
+      case 'civilization': return `Nearest supermarket: ${dist(a.amenities.supermarket.near)} from ${A}, ${dist(b.amenities.supermarket.near)} from ${B}. School: ${dist(a.amenities.school.near)} vs ${dist(b.amenities.school.near)}.`;
+      case 'judge': return `I have ${A} as ${J(a).label} and ${B} as ${J(b).label}.`;
+    }
+  };
+  const margin = d => d >= 3 ? 'Knockout blow' : d >= 1.5 ? 'Clear round' : d >= 0.5 ? 'Takes it' : d > 0 ? 'By a whisker' : 'Even round';
+
+  // ---- Dramatic reveal order (results are real; only the order is staged) ----
+  const perms = (() => { const out = []; const p = (arr, rest) => { if (!rest.length) return out.push(arr); rest.forEach((x, i) => p([...arr, x], rest.filter((_, j) => j !== i))); }; p([], [...Array(8).keys()]); return out; })();
+  const stageOrder = (wins, finalSign) => {
+    let best = null, bestS = -1;
+    for (const o of perms) {
+      let d = 0, lead = 0, changes = 0, decided = 8, trailed = false;
+      for (let i = 0; i < 8; i++) {
+        d += wins[o[i]];
+        const s = Math.sign(d);
+        if (s && lead && s !== lead) changes++;
+        if (s) lead = s;
+        if (s && s === -finalSign) trailed = true;
+        if (decided === 8 && Math.abs(d) > 7 - i) decided = i;
+      }
+      const sc = changes * 3 + decided * 2 + (trailed ? 2 : 0) + (o[7] === 7 ? 1 : 0);
+      if (sc > bestS) { bestS = sc; best = o; }
+    }
+    return best;
+  };
+
+  const fight = (a, b, stageName, label) => {
+    const rounds = cats.map(c => { const va = val(a, c.key), vb = val(b, c.key); return {...c, va, vb, w: va > vb ? 1 : vb > va ? -1 : 0}; });
+    const wa = rounds.filter(r => r.w === 1).length, wb = rounds.filter(r => r.w === -1).length;
+    const pa = +rounds.reduce((s, r) => s + r.va, 0).toFixed(1), pb = +rounds.reduce((s, r) => s + r.vb, 0).toFixed(1);
+    const aWins = wa !== wb ? wa > wb : pa !== pb ? pa > pb : a.rank < b.rank;
+    const order = stageOrder(rounds.map(r => r.w), aWins ? 1 : -1);
+    return {a, b, stageName, label, rounds: order.map(i => rounds[i]), wa, wb, pa, pb, winner: aWins ? a : b, loser: aWins ? b : a, cards: wa === wb};
+  };
+
+  // ---- Bracket ----
+  const seeds = [...G.rows].sort((x, y) => x.rank - y.rank);
+  const N = seeds.length;
+  let size = 1; while (size * 2 <= N) size *= 2;
+  const fights = [];
+  const field = seeds.slice(0, size - (N - size));
+  const playin = seeds.slice(size - (N - size));
+  playin.slice(0, playin.length / 2).forEach((x, i) => {
+    const f = fight(x, playin[playin.length - 1 - i], 'Play-in', `Play-in${N - size > 1 ? ' ' + (i + 1) : ''}`);
+    fights.push(f);
+  });
+  fights.filter(f => f.stageName === 'Play-in').forEach(f => field.push(f.winner));
+  field.sort((x, y) => x.rank - y.rank);
+  const bracketOrder = n => { let o = [1]; while (o.length < n) { const m = o.length * 2 + 1; o = o.flatMap(s => [s, m - s]); } return o; };
+  let cur = bracketOrder(size).map(s => field[s - 1]);
+  const stageNames = {2: 'The Final', 4: 'Semifinal', 8: 'Quarterfinal', 16: 'Round of 16', 32: 'Round of 32'};
+  while (cur.length > 1) {
+    const nxt = [], total = cur.length / 2;
+    for (let i = 0; i < cur.length; i += 2) {
+      const nm = stageNames[cur.length] || `Round of ${cur.length}`;
+      const f = fight(cur[i], cur[i + 1], nm, total > 1 ? `${nm} ${i / 2 + 1} of ${total}` : nm);
+      fights.push(f); nxt.push(f.winner);
+    }
+    cur = nxt;
+  }
+  const champion = cur[0];
+
+  // ---- State (per-viewer convenience only) ----
+  const KEY = 'arena-' + G.date;
+  let st = {f: -1, r: 0};
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s.f === 'number') st = s; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  let timer = null;
+  const stopAuto = () => { clearInterval(timer); timer = null; };
+
+  document.getElementById('roundline').textContent = `Round ${G.round} · ${N} tributes · ${fights.length} fights`;
+  document.getElementById('foot').textContent = `Scores from the Hunger Games scoreboard (round ${G.round}, ${G.date}). Each round's result is real; only the order rounds are revealed in is chosen for drama. Estimates for comparison only, not financial advice.`;
+
+  const wins = r => fights.slice(0, Math.max(0, st.f)).filter(f => f.winner === r).length;
+  const pips = () => `<div class="progress"><div class="pips" aria-hidden="true">${fights.map((_, i) => `<span class="pip ${i < st.f ? 'done' : i === st.f ? 'now' : ''}"></span>`).join('')}</div><small>Fight ${st.f + 1} of ${fights.length}</small></div>`;
+  const bracketSoFar = () => {
+    const done = fights.slice(0, st.f);
+    if (!done.length) return '';
+    return `<details class="bracket"><summary>Results so far (${done.length})</summary><ol class="blist">${done.map(f => `<li><span class="st">${esc(f.label)}</span><span><b>${esc(short(f.winner.address))}</b> beat ${esc(short(f.loser.address))} ${Math.max(f.wa, f.wb)}–${Math.min(f.wa, f.wb)}${f.cards ? ' on points' : ''}</span></li>`).join('')}</ol></details>`;
+  };
+
+  // ---- Views ----
+  const intro = () => {
+    stage.innerHTML = `<section class="intro">
+      <div class="eyebrow">Round ${G.round} · ${esc(new Date(G.date).toLocaleDateString('en-GB', {day: 'numeric', month: 'long'}))}</div>
+      <h1>${N} houses. ${fights.length} fights. One left standing.</h1>
+      <p class="lead">Every house from the bol folder steps into the ring, seeded by its scoreboard rank: #1 meets #${size}, #2 meets #${size - 1}, and so on${N > size ? `. The bottom ${2 * (N - size)} fight a play-in for the last spot` : ''}. You won't know who wins until the final bell.</p>
+      <div class="rules">
+        <div class="rule"><b>8 rounds per fight</b>One round per category: price, value, renovation, resale, gym &amp; studio space, distance and civilization. The 8th round is The Judge: my opinion.</div>
+        <div class="rule"><b>Most rounds wins</b>Whoever wins more rounds advances. At 4–4 it goes to the scorecards, meaning the total points across all 8 rounds.</div>
+        <div class="rule"><b>No rigging</b>Every round result comes straight from the scores. I only chose the order the rounds are revealed in, to keep it close.</div>
+      </div>
+      <div class="lineup" aria-hidden="true">${seeds.map(r => img(r) ? `<img src="${esc(img(r))}" alt="" width="600" height="400" loading="lazy">` : '').join('')}</div>
+      <div class="controls"><button class="btn" id="go">${st.f >= 0 ? 'Resume the fights' : 'Ring the bell'}</button>${st.f >= 0 ? '<button class="btn ghost" id="restart">Start over</button>' : ''}</div>
+    </section>`;
+    document.getElementById('go').onclick = () => { if (st.f < 0) { st = {f: 0, r: 0}; save(); } render(true); };
+    const rs = document.getElementById('restart'); if (rs) rs.onclick = () => { st = {f: 0, r: 0}; save(); render(true); };
+  };
+
+  const fighterCard = (r, side) => `<article class="fighter ${side}" id="fx-${side}">
+      <div class="ph">${img(r) ? `<img src="${esc(img(r))}" alt="${esc(short(r.address))}" width="600" height="400">` : ''}<span class="seed">#${r.rank} seed</span></div>
+      <div class="body"><h3>${esc(short(r.address))}</h3><div class="where">${esc(town(r.address))} · ${kr(r.price)} kr · ${r.size} m² · ${r.drive?.min} min</div>
+      <div class="tale">${wins(r) ? `${wins(r)} win${wins(r) > 1 ? 's' : ''} in this arena so far` : 'First fight'}</div></div></article>`;
+
+  const roundHTML = (f, i, run, fresh) => {
+    const r = f.rounds[i], A = f.a, B = f.b;
+    const d = Math.abs(r.va - r.vb);
+    const who = r.w === 1 ? short(A.address) : r.w === -1 ? short(B.address) : '';
+    let hype = '';
+    const [ta, tb] = run[i], [pa, pb] = i ? run[i - 1] : [0, 0];
+    const lead = Math.sign(ta - tb), prev = Math.sign(pa - pb);
+    const prevLead = run.slice(0, i).map(([x, y]) => Math.sign(x - y)).filter(Boolean).pop() || 0;
+    const left = 7 - i;
+    if (lead && prevLead && lead !== prevLead) hype = `Lead change! ${esc(short((lead > 0 ? A : B).address))} goes ahead ${Math.max(ta, tb)}–${Math.min(ta, tb)}`;
+    else if (!lead && prev && i > 0) hype = `All square at ${ta}–${tb}`;
+    else if (lead && left > 0 && Math.abs(ta - tb) > left && Math.abs(pa - pb) <= left + 1) hype = `That settles it. ${esc(short((lead > 0 ? A : B).address))} can't be caught`;
+    else if (lead && i >= 2 && (lead > 0 ? A : B).rank > (lead > 0 ? B : A).rank) hype = `Upset brewing: the #${(lead > 0 ? A : B).rank} seed leads`;
+    if (hype && Math.abs(ta - tb) > left + 1 && !hype.startsWith('That')) hype = '';
+    const isJ = r.key === 'judge';
+    return `<li class="rd${fresh ? ' fresh' : ''}"><div class="hd"><span class="cat"><small>Round ${i + 1}</small>${esc(r.name)}</span>
+        <span class="verdict ${r.w === 1 ? 'a' : r.w === -1 ? 'b' : 'd'}">${r.w ? `${margin(d)}: ${esc(who)}` : 'Even round'}</span></div>
+      <div class="duel">
+        <span class="n ${r.w === 1 ? 'win' : ''}">${esc(short(A.address))}</span><span class="bar ba"><i style="width:${Math.min(100, r.va * 10)}%"></i></span><span class="v">${isJ ? r.va : r.va.toFixed(1)}</span>
+        <span class="n ${r.w === -1 ? 'win' : ''}">${esc(short(B.address))}</span><span class="bar bb"><i style="width:${Math.min(100, r.vb * 10)}%"></i></span><span class="v">${isJ ? r.vb : r.vb.toFixed(1)}</span>
+      </div>
+      <p class="say">${line(r.key, A, B)}</p>${hype ? `<span class="hype">${hype}</span>` : ''}</li>`;
+  };
+
+  const fightView = (focus, fresh) => {
+    const f = fights[st.f];
+    const run = []; let ta = 0, tb = 0;
+    f.rounds.forEach(r => { if (r.w === 1) ta++; if (r.w === -1) tb++; run.push([ta, tb]); });
+    const shown = st.r;
+    const [sa, sb] = shown ? run[shown - 1] : [0, 0];
+    const over = shown >= 8;
+    const isFinal = f.stageName === 'The Final';
+    stage.innerHTML = `${pips()}<section class="fight" aria-labelledby="fh">
+      <div class="eyebrow">${esc(f.label)}${isFinal ? ' · winner takes the crown' : ''}</div>
+      <h2 id="fh" tabindex="-1">${esc(short(f.a.address))} vs ${esc(short(f.b.address))}</h2>
+      <div class="card-row">${fighterCard(f.a, 'a')}
+        <div class="tally"><span class="vs">ROUNDS</span><span class="num" id="num"><span class="ra">${sa}</span>–<span class="rb">${sb}</span></span><span class="left">${over ? 'Final bell' : `${8 - shown} to go`}</span></div>
+        ${fighterCard(f.b, 'b')}</div>
+      <ol class="rounds" id="rounds">${f.rounds.slice(0, shown).map((_, i) => roundHTML(f, i, run, fresh && i === shown - 1)).join('')}</ol>
+      <div id="res"></div>
+      <div class="controls" id="ctl"></div>
+    </section>${bracketSoFar()}`;
+    const ctl = document.getElementById('ctl');
+    if (!over) {
+      ctl.innerHTML = `<button class="btn" id="next">${shown ? 'Next round' : 'Round 1, fight!'}</button><button class="btn ghost" id="auto" aria-pressed="${!!timer}">${timer ? 'Pause' : 'Auto-play'}</button>`;
+      document.getElementById('next').onclick = () => { stopAuto(); step(); };
+      document.getElementById('auto').onclick = () => { if (timer) { stopAuto(); fightView(); document.getElementById('auto').focus(); } else { timer = setInterval(step, 2200); step(); } };
+    } else {
+      showResult(f);
+    }
+    if (focus) document.getElementById('fh').focus();
+  };
+
+  const showResult = (f) => {
+    document.getElementById('fx-' + (f.winner === f.a ? 'a' : 'b')).classList.add('won');
+    document.getElementById('fx-' + (f.winner === f.a ? 'b' : 'a')).classList.add('lost');
+    const W = esc(short(f.winner.address)), L = esc(short(f.loser.address));
+    const hi = Math.max(f.wa, f.wb), lo = Math.min(f.wa, f.wb);
+    const upset = f.winner.rank > f.loser.rank;
+    const how = f.cards
+      ? `${f.wa}–${f.wb} on rounds, so it goes to the scorecards: ${W} ${f.winner === f.a ? f.pa : f.pb} points, ${L} ${f.winner === f.a ? f.pb : f.pa}.`
+      : hi - lo >= 4 ? `A rout, ${hi}–${lo}.` : hi - lo === 1 ? `Razor thin: ${hi}–${lo}.` : `${hi}–${lo} on rounds.`;
+    const isFinal = f.stageName === 'The Final';
+    document.getElementById('res').innerHTML = `<div class="result">${upset ? '<span class="upset">UPSET</span><br>' : ''}<div class="big">${isFinal ? `${W} wins the final.` : `${W} advances. ${L} is out.`}</div><p>${how}</p></div>`;
+    const ctl = document.getElementById('ctl');
+    const nxt = fights[st.f + 1];
+    ctl.innerHTML = isFinal ? '<button class="btn" id="nf">Crown the champion</button>' : `<button class="btn" id="nf">${nxt.stageName !== f.stageName ? `On to the ${({'The Final': 'final', 'Semifinal': 'semifinals', 'Quarterfinal': 'quarterfinals'})[nxt.stageName] || nxt.stageName.toLowerCase()}` : 'Next fight'} →</button>`;
+    document.getElementById('nf').onclick = () => { st = {f: st.f + 1, r: 0}; save(); render(true); };
+    live.textContent = `${isFinal ? W + ' wins the final' : W + ' advances'}. ${how}`;
+  };
+
+  const step = () => {
+    const f = fights[st.f];
+    if (st.r >= 8) return stopAuto();
+    st.r++; save();
+    const r = f.rounds[st.r - 1];
+    if (st.r >= 8) stopAuto();
+    fightView(false, true);
+    const num = document.getElementById('num'); num.classList.remove('bump'); void num.offsetWidth; num.classList.add('bump');
+    const last = document.querySelector('#rounds li:last-child');
+    if (last && st.r < 8) last.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
+    if (st.r >= 8) document.getElementById('res').scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
+    const nb = document.getElementById('next'); if (nb && !timer) nb.focus(); else if (!nb) document.getElementById('nf')?.focus();
+    if (st.r < 8) live.textContent = `Round ${st.r}, ${r.name}: ${r.w === 1 ? short(f.a.address) : r.w === -1 ? short(f.b.address) : 'even'}. ${document.getElementById('num').textContent.replace('–', ' to ')}.`;
+  };
+
+  const champView = () => {
+    const C = champion;
+    const path = fights.filter(f => f.winner === C);
+    const mine = byId((V.winners || []).find(w => w.place === 1)?.id || '');
+    const myWin = (V.winners || []).find(w => byId(w.id) === C);
+    const take = mine === C
+      ? `The arena agrees with my crown. ${esc(short(C.address))} was my champion before a single punch was thrown.`
+      : myWin
+        ? `The arena disagrees with me. My crown went to ${esc(short(mine.address))}, and ${esc(short(C.address))} was my #${myWin.place}. ${esc(myWin.why)} ${myWin.but ? '<br><br><b style="display:inline">The catch:</b> ' + esc(myWin.but) : ''}`
+        : `Not who I'd have picked. My crown went to ${esc(short(mine?.address || ''))}, but the scores don't lie: ${esc(short(C.address))} won every fight it was in. ${esc(C.note || '')}`;
+    stage.innerHTML = `<section class="drum" id="drum" aria-label="Revealing the champion"><div class="eyebrow">And the last house standing is</div><div class="dots" aria-hidden="true">· · ·</div></section>`;
+    const reveal = () => {
+      stage.innerHTML = `<section class="champ" aria-labelledby="ch">
+        <div class="eyebrow">Champion of the Arena · Round ${G.round}</div>
+        <h1 id="ch" tabindex="-1">${esc(short(C.address))}</h1>
+        <p class="muted">${esc(town(C.address))} · ${kr(C.price)} kr · ${C.size} m² · ${C.drive?.min} min · #${C.rank} seed</p>
+        <div class="photo">${img(C) ? `<img src="${esc(C.image)}" alt="${esc(short(C.address))}" width="1440" height="960">` : ''}</div>
+        <p class="sub">${path.length} fights, ${path.length} wins.</p>
+        <ol class="path">${path.map(f => `<li><b>${esc(f.label)}</b><span>beat ${esc(short(f.loser.address))} ${Math.max(f.wa, f.wb)}–${Math.min(f.wa, f.wb)}${f.cards ? ' on points' : ''}</span></li>`).join('')}</ol>
+        <div class="take"><b>My take</b>${take}</div>
+        <div class="controls" style="justify-content:center"><a class="btn" style="text-decoration:none" href="games.html">See the full scoreboard</a><button class="btn ghost" id="again">Watch again</button></div>
+      </section>${(() => { st.f = fights.length; return bracketSoFar(); })()}`;
+      document.getElementById('again').onclick = () => { st = {f: -1, r: 0}; save(); render(true); };
+      document.getElementById('ch').focus();
+      live.textContent = `The champion is ${short(C.address)}.`;
+      if (!reduce) {
+        const c = document.createElement('div'); c.className = 'confetti'; c.setAttribute('aria-hidden', 'true');
+        const cols = ['var(--gold)', 'var(--red)', 'var(--blue)', 'var(--accent)', 'var(--mid)'];
+        c.innerHTML = Array.from({length: 90}, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${cols[i % 5]};animation-duration:${2.4 + (i % 7) * .35}s;animation-delay:${(i % 11) * .12}s"></i>`).join('');
+        document.body.appendChild(c); setTimeout(() => c.remove(), 6500);
+      }
+    };
+    setTimeout(reveal, reduce ? 0 : 2400);
+  };
+
+  const render = (focus) => {
+    stopAuto();
+    if (st.f < 0) return intro();
+    if (st.f >= fights.length) return champView();
+    fightView(focus);
+  };
+  render(false);
+})();
+</script>
+</body>
+</html>
