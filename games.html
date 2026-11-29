@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Hunger Games</title>
+<script src="games.js"></script>
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#fffdf9; --ink:#1f2328; --muted:#6b6f76; --line:#e4e0d8;
+  --accent:#1d5c4d; --good:#1f7a4c; --good-bg:#e7f4ec; --bad:#a33a2a; --bad-bg:#fbebe7;
+  --mid:#c98a12; --gold:#b8860b; --silver:#7d8590; --bronze:#a0522d; --ice:#2f6f9f; --ice-bg:#e8f1f8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#14161a; --panel:#1c1f24; --ink:#e8e6e1; --muted:#9aa0a8; --line:#2c3037;
+  --accent:#6fc2a8; --good:#7fd1a2; --good-bg:#1b2c23; --bad:#f09a88; --bad-bg:#33201c; --mid:#e0b04a;
+  --gold:#e3b341; --silver:#b1bac4; --bronze:#d08a5c; --ice:#8cc2ec; --ice-bg:#172634; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#14161a; --panel:#1c1f24; --ink:#e8e6e1; --muted:#9aa0a8; --line:#2c3037;
+  --accent:#6fc2a8; --good:#7fd1a2; --good-bg:#1b2c23; --bad:#f09a88; --bad-bg:#33201c; --mid:#e0b04a;
+  --gold:#e3b341; --silver:#b1bac4; --bronze:#d08a5c; --ice:#8cc2ec; --ice-bg:#172634; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--line);background:var(--panel)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{font-weight:700;letter-spacing:-.01em}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.navlink{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.navlink:hover{border-color:var(--accent)}
+.hero{padding:36px 0 8px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600}
+h1{font-size:clamp(26px,4.4vw,42px);line-height:1.1;letter-spacing:-.025em;margin:8px 0 14px;max-width:22ch;text-wrap:balance}
+.intro{max-width:68ch;color:var(--muted);font-size:16px;margin:0}
+h2{font-size:21px;letter-spacing:-.015em;margin:44px 0 4px}
+.lede{color:var(--muted);margin:0 0 16px;font-size:14px;max-width:70ch}
+section{min-width:0}
+
+/* podium */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.win{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.win.p1{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.win .ph{position:relative;aspect-ratio:3/2;background:var(--line)}
+.win .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.medal{position:absolute;inset-block-start:10px;inset-inline-start:10px;display:flex;align-items:center;gap:6px;background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 10px 4px 4px;font-size:12.5px;font-weight:700;box-shadow:0 1px 4px rgb(0 0 0 / .2)}
+.medal i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
+.p1 .medal i{background:var(--gold)} .p2 .medal i{background:var(--silver)} .p3 .medal i{background:var(--bronze)}
+.win .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.win h3{margin:0;font-size:17px;line-height:1.25}
+.win h3 a{color:inherit;text-decoration:none} .win h3 a:hover{text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.chip.warn{background:var(--ice-bg);border-color:transparent;color:var(--ice);font-weight:600}
+.chip.okr{background:var(--good-bg);border-color:transparent;color:var(--good);font-weight:600}
+.win p{margin:0;font-size:14px}
+.win .but{color:var(--muted);font-size:13.5px}
+.win .but b{color:var(--bad)}
+.win .foot{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:10px;font-size:12.5px;color:var(--muted)}
+.big{font-size:22px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;min-width:0}
+.mini .tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--muted)}
+.mini b{display:block;margin:2px 0 4px}
+.mini b a{color:inherit;text-decoration:none} .mini b a:hover{text-decoration:underline}
+.mini p{margin:0;color:var(--muted)}
+
+/* scoreboard */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:13.5px}
+th,td{padding:8px 8px;text-align:center;border-bottom:1px solid var(--line)}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;vertical-align:bottom;position:sticky;top:0;background:var(--panel)}
+th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:3px;padding:2px 4px;border-radius:6px}
+th button:hover{color:var(--ink)} th button:focus-visible{outline:2px solid var(--accent)}
+th button[aria-sort="descending"]{color:var(--ink)}
+th button[aria-sort="descending"]::after{content:"▾"}
+td.house{text-align:start;min-width:220px}
+td.house a{color:var(--ink);font-weight:600;text-decoration:none}
+td.house a:hover{text-decoration:underline}
+td.house small{display:block;color:var(--muted);font-size:12px}
+td.rank{font-weight:700;font-variant-numeric:tabular-nums;width:44px}
+.delta{display:block;font-size:11px;font-weight:600}
+.up{color:var(--good)} .down{color:var(--bad)} .new{color:var(--muted)}
+td.s{font-variant-numeric:tabular-nums;font-weight:600;width:76px}
+td.s span{display:inline-block;min-width:44px;padding:3px 6px;border-radius:7px}
+td.s span.q::after{content:"?";font-weight:700;margin-inline-start:1px;opacity:.7}
+td.total{font-size:15px;font-weight:800;width:70px}
+tr:last-child td{border-bottom:0}
+tr.crown td.house a::before{content:"👑 "}
+tr.fallen td{opacity:.55}
+tbody tr:hover td{background:var(--bg)}
+
+/* tributes */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.trib{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0;scroll-margin-top:16px}
+.trib .ph{aspect-ratio:16/9;background:var(--line);position:relative}
+.trib .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.status{position:absolute;inset-block-start:10px;inset-inline-end:10px;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0 / .2)}
+.status.fallen{background:var(--bad);color:#fff} .status.ice{background:var(--ice);color:#fff} .status.crown{background:var(--gold);color:#fff}
+.rankpill{position:absolute;inset-block-start:10px;inset-inline-start:10px;font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;background:var(--ink);color:var(--panel)}
+.trib .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.trib h3{margin:0;font-size:16px;line-height:1.25}
+.trib .note{margin:0;font-size:14px}
+.bars{display:grid;grid-template-columns:auto 1fr 32px;gap:4px 8px;align-items:center;font-size:12.5px}
+.bars .lbl{color:var(--muted);white-space:nowrap}
+.bar{height:7px;border-radius:99px;background:var(--bg);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--accent);transform-origin:left;animation:grow .6s ease-out both}
+.bar i.lo{background:var(--bad)} .bar i.md{background:var(--mid)}
+.bars .v{text-align:end;font-variant-numeric:tabular-nums;font-weight:600}
+@keyframes grow{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.bar i{animation:none}}
+details{font-size:13px;color:var(--muted)}
+details summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13px}
+details ul{margin:6px 0 0;padding-inline-start:18px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.links a{font-size:12.5px;text-decoration:none;border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.links a:hover{border-color:var(--accent)}
+
+ol.req{padding:0;margin:0;list-style:none;counter-reset:r;display:grid;gap:8px;max-width:760px}
+ol.req li{counter-increment:r;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 48px;position:relative;font-size:14px}
+ol.req li::before{content:counter(r);position:absolute;inset-inline-start:14px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--panel);display:grid;place-items:center;font-weight:700;font-size:12.5px}
+ol.req li b a{color:inherit}
+ol.req li span{color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px}
+.rule b{display:block}
+.rule span{color:var(--muted)}
+footer{color:var(--muted);font-size:12.5px;padding:40px 0 32px}
+@media (max-width:860px){.podium{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">House Hunger Games<small id="roundline"></small></div>
+  <a class="navlink" href="index.html">← Map</a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="headline"></h1>
+    <p class="intro" id="intro"></p>
+  </section>
+
+  <section aria-labelledby="crowned">
+    <h2 id="crowned">The crowned</h2>
+    <p class="lede">My picks. A blue “report locked” chip means the crown is provisional until the documents arrive.</p>
+    <div class="podium" id="podium"></div>
+    <div class="minis" id="minis"></div>
+  </section>
+
+  <section aria-labelledby="board">
+    <h2 id="board">Scoreboard</h2>
+    <p class="lede">Every category is scored 0–10, and higher is better. The total is the average. A “?” means the renovation score is my guess because the report isn't public yet. Click a column to sort, or a house to jump to its card.</p>
+    <div class="tablewrap"><table id="table"></table></div>
+  </section>
+
+  <section aria-labelledby="fate">
+    <h2 id="fate">Fallen &amp; on thin ice</h2>
+    <div class="minis" id="fallen"></div>
+  </section>
+
+  <section aria-labelledby="req">
+    <h2 id="req">Which documents to request first</h2>
+    <p class="lede">Nothing has been requested yet. This is the order I'd go in once you decide to share your details with the agents.</p>
+    <ol class="req" id="reqlist"></ol>
+  </section>
+
+  <section aria-labelledby="tribs">
+    <h2 id="tribs">All tributes</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section aria-labelledby="rules">
+    <h2 id="rules">How the scoring works</h2>
+    <p class="lede">The categories are the same every round, so rank changes between rounds mean something. Repair estimates are rough guesses for comparison only, not quotes and not financial advice.</p>
+    <div class="rules" id="rulelist"></div>
+  </section>
+  <footer id="foot"></footer>
+</main>
+
+<script>
+(() => {
+  const G = window.GAMES;
+  if (!G) { document.querySelector('main').innerHTML = '<p>No games data yet. Run scanner/games/games.py.</p>'; return; }
+  const V = G.verdict || {};
+  const byId = id => G.rows.find(r => r.id.startsWith(id));
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const kr = n => n == null ? '–' : (n / 1e6).toFixed(n % 1e5 ? 3 : 2).replace(/0+$/, '').replace(/\.$/, '') + 'M kr';
+  const img = r => r.image ? r.image.replace('1440x960', '600x400') : '';
+  const slug = r => 'h-' + r.id.slice(0, 8);
+  const short = a => a.split(',')[0];
+  const place = a => { const p = a.split(','); return p.slice(1).join(',').trim(); };
+
+  const crowns = new Set((V.winners || []).map(w => byId(w.id)?.id));
+  const fallen = new Set((V.fallen || []).map(w => byId(w.id)?.id));
+  const ice = new Set((V.on_thin_ice || []).map(w => byId(w.id)?.id));
+
+  document.getElementById('roundline').textContent = `Round ${G.round} · ${new Date(G.date).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}`;
+  document.getElementById('eyebrow').textContent = `Round ${G.round} · ${G.rows.length} tributes`;
+  document.getElementById('headline').textContent = V.headline || 'House Hunger Games';
+  document.getElementById('intro').textContent = V.intro || '';
+  document.title = `House Hunger Games · Round ${G.round}`;
+
+  const facts = r => [
+    `<span class="chip">${kr(r.price)}</span>`,
+    `<span class="chip">${r.size} m²</span>`,
+    r.drive ? `<span class="chip">${r.drive.min} min</span>` : '',
+    r.year ? `<span class="chip">${r.year}</span>` : '',
+    r.energy ? `<span class="chip">Label ${esc(r.energy)}</span>` : '',
+    r.docs ? '<span class="chip okr">Report checked</span>' : '<span class="chip warn">Report locked</span>',
+  ].join('');
+
+  // podium
+  const medals = ['', '1', '2', '3'];
+  document.getElementById('podium').innerHTML = (V.winners || []).map(w => {
+    const r = byId(w.id); if (!r) return '';
+    return `<article class="win p${w.place}">
+      <div class="ph">${img(r) ? `<img src="${esc(img(r))}" alt="${esc(short(r.address))}" width="600" height="400" loading="lazy">` : ''}
+        <span class="medal"><i aria-hidden="true">${medals[w.place]}</i>${esc(w.title)}</span></div>
+      <div class="body">
+        <h3><a href="#${slug(r)}">${esc(short(r.address))}</a><br><small style="color:var(--muted);font-weight:500">${esc(place(r.address))}</small></h3>
+        <div class="chips">${facts(r)}</div>
+        <p>${esc(w.why)}</p>
+        <p class="but"><b>But:</b> ${esc(w.but)}</p>
+        <div class="foot"><span>Scoreboard #${r.rank}</span><span class="big">${r.overall.toFixed(1)}</span></div>
+      </div></article>`;
+  }).join('');
+
+  const mini = (tag, items) => items.map(w => {
+    const r = byId(w.id); if (!r) return '';
+    return `<div class="mini"><div class="tag">${tag}</div><b><a href="#${slug(r)}">${esc(short(r.address))}</a> <span style="color:var(--muted);font-weight:500">· #${r.rank}</span></b><p>${esc(w.why)}</p></div>`;
+  }).join('');
+  document.getElementById('minis').innerHTML =
+    mini('Honourable mention', V.honourable || []) +
+    (V.algorithm_pick ? mini('The algorithm\'s pick (not mine)', [V.algorithm_pick]) : '');
+  document.getElementById('fallen').innerHTML = mini('Fallen', V.fallen || []) + mini('On thin ice', V.on_thin_ice || []);
+  document.getElementById('reqlist').innerHTML = (V.request_order || []).map(w => {
+    const r = byId(w.id); if (!r) return '';
+    return `<li><b><a href="${esc(r.ad)}" target="_blank" rel="noopener">${esc(short(r.address))}</a></b> <span>· ${esc(r.realtor || '')}</span><br><span>${esc(w.why)}</span></li>`;
+  }).join('');
+
+  // scoreboard
+  const cats = G.categories;
+  const shade = v => `color-mix(in oklab, var(--good-bg) ${v * 10}%, var(--bad-bg))`;
+  let sortKey = 'overall';
+  const table = document.getElementById('table');
+  const renderTable = () => {
+    const rows = [...G.rows].sort((a, b) => sortKey === 'overall' ? b.overall - a.overall : (b.scores[sortKey] - a.scores[sortKey]) || (b.overall - a.overall));
+    const head = `<thead><tr><th scope="col">#</th><th scope="col" style="text-align:start">House</th>${cats.map(c => `<th scope="col"><button type="button" data-k="${c.key}" aria-sort="${sortKey === c.key ? 'descending' : 'none'}" title="${esc(c.how)}">${esc(c.name)}</button></th>`).join('')}<th scope="col"><button type="button" data-k="overall" aria-sort="${sortKey === 'overall' ? 'descending' : 'none'}">Total</button></th></tr></thead>`;
+    const body = rows.map(r => {
+      let d = '<span class="delta new">new</span>';
+      if (r.prev_rank) { const m = r.prev_rank - r.rank; d = m > 0 ? `<span class="delta up">▲${m}</span>` : m < 0 ? `<span class="delta down">▼${-m}</span>` : '<span class="delta">–</span>'; }
+      if (G.round === 1) d = '';
+      const cls = crowns.has(r.id) ? 'crown' : fallen.has(r.id) ? 'fallen' : '';
+      return `<tr class="${cls}"><td class="rank">${r.rank}${d}</td>
+        <td class="house"><a href="#${slug(r)}">${esc(short(r.address))}</a><small>${esc(place(r.address))} · ${kr(r.price)}</small></td>
+        ${cats.map(c => { const v = r.scores[c.key]; const q = c.key === 'renovation' && !r.docs ? ' q' : ''; return `<td class="s"><span class="${q.trim()}" style="background:${shade(v)}">${v.toFixed(1)}</span></td>`; }).join('')}
+        <td class="total">${r.overall.toFixed(1)}</td></tr>`;
+    }).join('');
+    table.innerHTML = head + `<tbody>${body}</tbody>`;
+    table.querySelectorAll('th button').forEach(b => b.addEventListener('click', () => { sortKey = b.dataset.k; renderTable(); table.querySelector(`th button[data-k="${sortKey}"]`).focus(); }));
+  };
+  renderTable();
+
+  // tribute cards
+  const amen = {supermarket: 'Supermarket', school: 'School', childcare: 'Childcare', doctor: 'Doctor/pharmacy', food: 'Café/restaurant', gym: 'Gym/sports', train: 'Train'};
+  const m = n => n == null ? 'none within 3 km' : n < 1000 ? `${n} m` : `${(n / 1000).toFixed(1)} km`;
+  document.getElementById('grid').innerHTML = G.rows.map(r => {
+    const st = crowns.has(r.id) ? '<span class="status crown">Crowned</span>' : fallen.has(r.id) ? '<span class="status fallen">Fallen</span>' : ice.has(r.id) ? '<span class="status ice">On thin ice</span>' : '';
+    const bars = cats.map(c => { const v = r.scores[c.key]; const k = v < 4 ? 'lo' : v < 6.5 ? 'md' : ''; const q = c.key === 'renovation' && !r.docs ? '?' : ''; return `<span class="lbl">${esc(c.name)}</span><span class="bar" role="img" aria-label="${esc(c.name)} ${v} out of 10"><i class="${k}" style="width:${v * 10}%"></i></span><span class="v">${v.toFixed(1)}${q}</span>`; }).join('');
+    const space = [r.garage_m2 ? `garage ${r.garage_m2} m²` : '', r.outbuilding_m2 ? `outbuilding ${r.outbuilding_m2} m²` : '', r.basement ? `basement ${r.basement} m²` : ''].filter(Boolean).join(', ') || 'no garage, outbuilding or basement in BBR';
+    return `<article class="trib" id="${slug(r)}">
+      <div class="ph">${img(r) ? `<img src="${esc(img(r))}" alt="${esc(short(r.address))}" width="600" height="400" loading="lazy">` : ''}<span class="rankpill">#${r.rank} · ${r.overall.toFixed(1)}</span>${st}</div>
+      <div class="body">
+        <h3>${r.liked ? '♥ ' : ''}${esc(short(r.address))}<br><small style="color:var(--muted);font-weight:500">${esc(place(r.address))}</small></h3>
+        <div class="chips">${facts(r)}</div>
+        <p class="note">${esc(r.note)}</p>
+        <div class="bars">${bars}</div>
+        <details><summary>The facts</summary><ul>
+          <li>${r.rooms} rooms, ${r.baths} bath${r.baths > 1 ? 's' : ''}, plot ${r.plot?.toLocaleString('da-DK')} m²</li>
+          <li>Gym/studio space: ${esc(space)}</li>
+          <li>Heating: ${esc(r.heating || '?')}${r.heating_extra && !/ingen/i.test(r.heating_extra) ? ' + ' + esc(r.heating_extra) : ''}; roof: ${esc(r.roof || '?')}</li>
+          <li>${r.per_m2?.toLocaleString('da-DK')} kr/m² vs ${r.zip_m2?.toLocaleString('da-DK') ?? '?'} kr/m² median for villas listed in the zip code</li>
+          <li>Listed ${r.days_on_market} days${r.price_change_pct ? `, price ${r.price_change_pct}%` : ''} · ${esc(r.realtor || '')}</li>
+          <li>Repair/upgrade guess: ${r.extra_kr ? '~' + (r.extra_kr / 1000) + 'k kr' : 'none'} (not a quote)</li>
+          ${r.repairs ? `<li>Report: ${esc(r.repairs)}</li>` : ''}
+          ${Object.entries(amen).map(([k, n]) => `<li>${n}: ${m(r.amenities[k]?.near)}${r.amenities[k]?.name ? ' (' + esc(r.amenities[k].name) + ')' : ''}</li>`).join('')}
+        </ul></details>
+        <div class="links"><a href="${esc(r.ad)}" target="_blank" rel="noopener">Agent ad</a><a href="${esc(r.boligsiden)}" target="_blank" rel="noopener">Boligsiden</a></div>
+      </div></article>`;
+  }).join('');
+
+  document.getElementById('rulelist').innerHTML = cats.map(c => `<div class="rule"><b>${esc(c.name)}</b><span>${esc(c.how)}</span></div>`).join('');
+  document.getElementById('foot').textContent = `Round ${G.round}, ${G.date}. Data from Boligsiden, BBR and OpenStreetMap. Repair costs and scores are estimates for comparison only, not financial advice.`;
+})();
+</script>
+</body>
+</html>

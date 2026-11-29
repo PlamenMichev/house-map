@@ -296,7 +296,7 @@ def publish():
     git = lambda *a: subprocess.run(["git", "-C", str(HERE), *a], capture_output=True, text=True)
     if not git("remote").stdout.strip():
         return  # no GitHub remote set up: nothing to push
-    git("add", "houses.js", "houses.json", "index.html", "update.py")
+    git("add", "houses.js", "houses.json", "index.html", "update.py", "games.html", "games.js")
     if git("diff", "--cached", "--quiet").returncode == 0:
         print("Published site already up to date.")
         return
