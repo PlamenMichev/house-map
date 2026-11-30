@@ -22175,9 +22175,23 @@
           "km": 38.5
         }
       },
-      "pros": [],
-      "cons": [],
-      "curated": false,
+      "pros": [
+        "Detached brick villa on a quiet closed road in Randers NØ",
+        "Big 963 m² plot with orangeri, outdoor kitchen, pizza oven, raised beds and fruit trees",
+        "2 bathrooms incl. a parent suite with walk-through wardrobe",
+        "District heating; seller's actual heating 8,615 kr in 2025",
+        "Main roof re-laid 2008",
+        "Shop 70 m, school 350 m, Randers C ~3 km"
+      ],
+      "cons": [
+        "7 red (K3) items, though most are cheap fire-safety fixes (polystyrene, loft hatch, handrail, escape window)",
+        "Loose tiles in the shower area: water damage risk, needs re-tiling of that zone",
+        "15 electrical faults (1 fire, 6 shock), all small jobs",
+        "Garage roof is asbestos fibre cement (BBR); costly to replace later",
+        "Energy label C; 1964 house with older insulation",
+        "Orangeri and covered shed aren't in BBR"
+      ],
+      "curated": true,
       "added": "2026-11-30",
       "route": [
         [
@@ -23212,8 +23226,53 @@
           56.17423,
           10.18371
         ]
-      ]
+      ],
+      "monthly": 1903,
+      "repairs": {
+        "status": "report",
+        "summary": "Condition report (10.11.2026 (valid to 10.05.2027; H-26-04363-0155, Botjek)): 7 critical, 1 serious, 21 minor, 0 to investigate. Must-fix budget ~58k kr. Most house and plot for the money in town: detached, 2 baths, a garage for a gym and 3 km to Randers C. Budget ~58k for the shower tiles, fire-safety fixes and electrical faults; just listed, so expect little discount.",
+        "items": [
+          [
+            "CRITICAL",
+            "South bedroom(s): Window doesn't meet escape-opening rules"
+          ],
+          [
+            "CRITICAL",
+            "Garage back door: No handrail on the steps / no railing at the terrace"
+          ],
+          [
+            "CRITICAL",
+            "Garage: Polystyrene on the garage door (fire risk)"
+          ],
+          [
+            "CRITICAL",
+            "Garage: Loft hatch is not fire-rated"
+          ],
+          [
+            "CRITICAL",
+            "Bathroom (by bedroom): Loose floor tiles in the shower area; risk of water getting in"
+          ],
+          [
+            "CRITICAL",
+            "Bathroom 2: Corroded water pipes under the sink"
+          ],
+          [
+            "CRITICAL",
+            "Whole house: Polystyrene on walls behind radiators (fire risk)"
+          ],
+          [
+            "SERIOUS",
+            "Garage back door: No sealant around the door frame"
+          ],
+          [
+            "ELECTRICAL",
+            "Electrical report: 15 findings (1 fire/critical, 6 shock/serious). Budget ~12k kr."
+          ]
+        ],
+        "checked": "2026-11-30",
+        "docs": []
+      }
     }
   ],
-  "updated": "2026-11-30 21:58"
+  "updated": "2026-11-30 22:05"
 }
