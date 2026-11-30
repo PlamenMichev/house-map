@@ -9,303 +9,344 @@
 :root{
   --bg:#f6f4ef; --panel:#fffdf9; --ink:#1f2328; --muted:#6b6f76; --line:#e4e0d8;
   --accent:#1d5c4d; --good:#1f7a4c; --good-bg:#e7f4ec; --bad:#a33a2a; --bad-bg:#fbebe7;
-  --mid:#c98a12; --gold:#b8860b; --silver:#7d8590; --bronze:#a0522d; --ice:#2f6f9f; --ice-bg:#e8f1f8;
+  --mid:#8a5f08; --mid-bg:#faf1dc;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){--bg:#14161a; --panel:#1c1f24; --ink:#e8e6e1; --muted:#9aa0a8; --line:#2c3037;
-  --accent:#6fc2a8; --good:#7fd1a2; --good-bg:#1b2c23; --bad:#f09a88; --bad-bg:#33201c; --mid:#e0b04a;
-  --gold:#e3b341; --silver:#b1bac4; --bronze:#d08a5c; --ice:#8cc2ec; --ice-bg:#172634; color-scheme:dark}
+  --accent:#6fc2a8; --good:#7fd1a2; --good-bg:#1b2c23; --bad:#f09a88; --bad-bg:#33201c; --mid:#e6c06a; --mid-bg:#2e2716; color-scheme:dark}
 }
 :root[data-theme="dark"]{--bg:#14161a; --panel:#1c1f24; --ink:#e8e6e1; --muted:#9aa0a8; --line:#2c3037;
-  --accent:#6fc2a8; --good:#7fd1a2; --good-bg:#1b2c23; --bad:#f09a88; --bad-bg:#33201c; --mid:#e0b04a;
-  --gold:#e3b341; --silver:#b1bac4; --bronze:#d08a5c; --ice:#8cc2ec; --ice-bg:#172634; color-scheme:dark}
+  --accent:#6fc2a8; --good:#7fd1a2; --good-bg:#1b2c23; --bad:#f09a88; --bad-bg:#33201c; --mid:#e6c06a; --mid-bg:#2e2716; color-scheme:dark}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+.wrap{max-width:1440px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:13px;margin-top:2px;max-width:70ch}
 a{color:var(--accent)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-header.top{border-bottom:1px solid var(--line);background:var(--panel)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
-.brand{font-weight:700;letter-spacing:-.01em}
-.brand small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
-.navlink{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap}
-.navlink:hover{border-color:var(--accent)}
-.hero{padding:36px 0 8px}
-.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600}
-h1{font-size:clamp(26px,4.4vw,42px);line-height:1.1;letter-spacing:-.025em;margin:8px 0 14px;max-width:22ch;text-wrap:balance}
-.intro{max-width:68ch;color:var(--muted);font-size:16px;margin:0}
-h2{font-size:21px;letter-spacing:-.015em;margin:44px 0 4px}
-.lede{color:var(--muted);margin:0 0 16px;font-size:14px;max-width:70ch}
-section{min-width:0}
-
-/* podium */
-.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
-.win{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.win.p1{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-.win .ph{position:relative;aspect-ratio:3/2;background:var(--line)}
-.win .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.medal{position:absolute;inset-block-start:10px;inset-inline-start:10px;display:flex;align-items:center;gap:6px;background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 10px 4px 4px;font-size:12.5px;font-weight:700;box-shadow:0 1px 4px rgb(0 0 0 / .2)}
-.medal i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
-.p1 .medal i{background:var(--gold)} .p2 .medal i{background:var(--silver)} .p3 .medal i{background:var(--bronze)}
-.win .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.win h3{margin:0;font-size:17px;line-height:1.25}
-.win h3 a{color:inherit;text-decoration:none} .win h3 a:hover{text-decoration:underline}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
-.chip.warn{background:var(--ice-bg);border-color:transparent;color:var(--ice);font-weight:600}
-.chip.okr{background:var(--good-bg);border-color:transparent;color:var(--good);font-weight:600}
-.win p{margin:0;font-size:14px}
-.win .but{color:var(--muted);font-size:13.5px}
-.win .but b{color:var(--bad)}
-.win .foot{margin-top:auto;display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:10px;font-size:12.5px;color:var(--muted)}
-.big{font-size:22px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-
-.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
-.mini{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;min-width:0}
-.mini .tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--muted)}
-.mini b{display:block;margin:2px 0 4px}
-.mini b a{color:inherit;text-decoration:none} .mini b a:hover{text-decoration:underline}
-.mini p{margin:0;color:var(--muted)}
-.mini{display:flex;gap:12px;align-items:flex-start}
-.mini .thumb{flex:0 0 96px;width:96px;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:var(--line);display:block}
-.mini .thumb img,.sbthumb img,.reqthumb img{width:100%;height:100%;object-fit:cover;display:block}
-.mini .txt{min-width:0}
-.sbhouse{display:flex;gap:10px;align-items:center}
-.sbthumb{flex:0 0 72px;width:72px;aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:var(--line);display:block}
-.sbhouse>div{min-width:0}
-.reqthumb{float:inline-start;width:84px;aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:var(--line);margin-inline-end:10px;margin-block-end:4px}
-#reqlist li{overflow:hidden}
-
-/* scoreboard */
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-table{border-collapse:collapse;width:100%;min-width:860px;font-size:13.5px}
-th,td{padding:8px 8px;text-align:center;border-bottom:1px solid var(--line)}
-th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;vertical-align:bottom;position:sticky;top:0;background:var(--panel)}
-th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:3px;padding:2px 4px;border-radius:6px}
-th button:hover{color:var(--ink)} th button:focus-visible{outline:2px solid var(--accent)}
-th button[aria-sort="descending"]{color:var(--ink)}
-th button[aria-sort="descending"]::after{content:"▾"}
-td.house{text-align:start;min-width:270px}
-td.house a{color:var(--ink);font-weight:600;text-decoration:none}
-td.house a:hover{text-decoration:underline}
-td.house small{display:block;color:var(--muted);font-size:12px}
-td.rank{font-weight:700;font-variant-numeric:tabular-nums;width:44px}
-.delta{display:block;font-size:11px;font-weight:600}
-.up{color:var(--good)} .down{color:var(--bad)} .new{color:var(--muted)}
-td.s{font-variant-numeric:tabular-nums;font-weight:600;width:76px}
-td.s span{display:inline-block;min-width:44px;padding:3px 6px;border-radius:7px}
-td.s span.q::after{content:"?";font-weight:700;margin-inline-start:1px;opacity:.7}
-td.total{font-size:15px;font-weight:800;width:70px}
-tr:last-child td{border-bottom:0}
-tr.crown td.house a::before{content:"👑 "}
-tr.fallen td{opacity:.55}
-tbody tr:hover td{background:var(--bg)}
-
-/* tributes */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
-.trib{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0;scroll-margin-top:16px}
-.trib .ph{aspect-ratio:16/9;background:var(--line);position:relative}
-.trib .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.status{position:absolute;inset-block-start:10px;inset-inline-end:10px;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0 / .2)}
-.status.fallen{background:var(--bad);color:#fff} .status.ice{background:var(--ice);color:#fff} .status.crown{background:var(--gold);color:#fff}
-.rankpill{position:absolute;inset-block-start:10px;inset-inline-start:10px;font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;background:var(--ink);color:var(--panel)}
-.trib .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
-.trib h3{margin:0;font-size:16px;line-height:1.25}
-.trib .note{margin:0;font-size:14px}
-.bars{display:grid;grid-template-columns:auto 1fr 32px;gap:4px 8px;align-items:center;font-size:12.5px}
-.bars .lbl{color:var(--muted);white-space:nowrap}
-.bar{height:7px;border-radius:99px;background:var(--bg);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:var(--accent);transform-origin:left;animation:grow .6s ease-out both}
-.bar i.lo{background:var(--bad)} .bar i.md{background:var(--mid)}
-.bars .v{text-align:end;font-variant-numeric:tabular-nums;font-weight:600}
-@keyframes grow{from{transform:scaleX(0)}}
-@media (prefers-reduced-motion:reduce){.bar i{animation:none}}
-details{font-size:13px;color:var(--muted)}
-details summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13px}
-details ul{margin:6px 0 0;padding-inline-start:18px}
-.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
-.links a{font-size:12.5px;text-decoration:none;border:1px solid var(--line);padding:4px 10px;border-radius:999px}
-.links a:hover{border-color:var(--accent)}
-
-ol.req{padding:0;margin:0;list-style:none;counter-reset:r;display:grid;gap:8px;max-width:760px}
-ol.req li{counter-increment:r;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 48px;position:relative;font-size:14px}
-ol.req li::before{content:counter(r);position:absolute;inset-inline-start:14px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--panel);display:grid;place-items:center;font-weight:700;font-size:12.5px}
-ol.req li b a{color:inherit}
-ol.req li span{color:var(--muted)}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}
-.rule{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px}
-.rule b{display:block}
-.rule span{color:var(--muted)}
-footer{color:var(--muted);font-size:12.5px;padding:40px 0 32px}
-@media (max-width:860px){.podium{grid-template-columns:1fr}}
+.btnlink{font-size:13px;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel)}
+.btnlink:hover{border-color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}
+.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);min-width:0}
+.f b{color:var(--ink);font-weight:600}
+.f input[type=range]{width:150px;accent-color:var(--accent)}
+.f input[type=search]{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:170px}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);padding-bottom:6px}
+details.panel summary{cursor:pointer;font-weight:600;font-size:14px}
+details.panel[open] summary{margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 24px}
+.grid2 h2{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.wt{display:grid;grid-template-columns:150px 1fr 28px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.wt input{accent-color:var(--accent);width:100%}
+.num-in{display:grid;grid-template-columns:1fr 100px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.num-in input{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:4px 6px;width:100px}
+.note{font-size:12px;color:var(--muted)}
+.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:1240px;font-size:13.5px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{background:var(--panel);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+th button{all:unset;cursor:pointer}
+th button:focus-visible{outline:2px solid var(--accent);border-radius:3px}
+th[aria-sort] button::after{content:" ↕";opacity:.35}
+th[aria-sort=ascending] button::after{content:" ↑";opacity:1}
+th[aria-sort=descending] button::after{content:" ↓";opacity:1}
+th small{display:block;text-transform:none;letter-spacing:0;font-weight:400;font-size:10.5px}
+tr.main{cursor:pointer}
+tr.main:hover td{background:var(--bg)}
+tr.main:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.house{display:flex;gap:10px;align-items:center;min-width:240px}
+.house img{width:64px;height:46px;object-fit:cover;border-radius:7px;flex:none;background:var(--line)}
+.house b{display:block;font-size:14px}
+.house span{font-size:12px;color:var(--muted)}
+.score{display:inline-grid;place-items:center;min-width:44px;height:30px;padding:0 6px;border-radius:8px;font-weight:700;font-size:15px}
+.s-hi{background:var(--good-bg);color:var(--good)} .s-md{background:var(--mid-bg);color:var(--mid)} .s-lo{background:var(--bad-bg);color:var(--bad)}
+.pill{display:inline-block;min-width:32px;padding:2px 6px;border-radius:6px;font-weight:600;text-align:center}
+.two{display:block;font-size:11.5px;color:var(--muted)}
+.warn{color:var(--bad);font-weight:600}
+.q{font-weight:700}
+tr.detail td{background:var(--bg);text-align:left;white-space:normal;padding:14px 16px 18px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px 28px}
+.dgrid h2{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.dgrid ul{margin:0;padding-left:18px;font-size:13.5px}
+.dgrid li{margin:2px 0}
+.verdict{font-size:15px;font-weight:600;margin:0 0 10px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 14px;font-size:13px}
+.kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+.kv .tot{font-weight:700;border-top:1px solid var(--line);padding-top:3px}
+.why{font-size:13px;margin:4px 0}
+.why b{display:inline-block;min-width:82px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{font-size:13px;text-decoration:none;border:1px solid var(--line);padding:4px 10px;border-radius:999px;background:var(--panel)}
+.g-K3{color:var(--bad);font-weight:700} .g-K2{color:var(--mid);font-weight:700} .g-UN{color:var(--muted);font-weight:700}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums}
+footer{margin-top:16px;font-size:12px;color:var(--muted);max-width:95ch}
+@media (max-width:640px){ h1{font-size:19px} .f input[type=range]{width:130px} .wt{grid-template-columns:120px 1fr 28px} }
+@media (prefers-reduced-motion:no-preference){ tr.main td{transition:background .12s} }
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <div class="brand">House Hunger Games<small id="roundline"></small></div>
-  <nav style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end" aria-label="Pages"><a class="navlink" href="arena.html">🥊 The Arena</a><a class="navlink" href="index.html">← Map</a></nav>
-</div></header>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>House Hunger Games</h1>
+      <div class="sub" id="sub"></div>
+    </div>
+    <a class="btnlink" href="index.html">← Map</a>
+  </header>
 
-<main class="wrap">
-  <section class="hero">
-    <div class="eyebrow" id="eyebrow"></div>
-    <h1 id="headline"></h1>
-    <p class="intro" id="intro"></p>
-  </section>
+  <div class="panel filters" role="group" aria-label="Filters">
+    <label class="f">Search<input type="search" id="q" placeholder="Town, street…"></label>
+    <label class="f">Max price <b id="maxPriceL"></b><input type="range" id="maxPrice" min="1000000" max="2200000" step="50000"></label>
+    <label class="f">Max drive to work <b id="maxDriveL"></b><input type="range" id="maxDrive" min="25" max="50" step="1"></label>
+    <label class="f">Max total per month <b id="maxMonthL"></b><input type="range" id="maxMonth" min="7000" max="16000" step="250"></label>
+    <label class="f">Min sales potential <b id="minSalesL"></b><input type="range" id="minSales" min="0" max="10" step="0.5"></label>
+    <label class="chk"><input type="checkbox" id="fullDocs"> Only with full reports</label>
+    <label class="chk"><input type="checkbox" id="gymNear"> Gym ≤ 6 km</label>
+  </div>
 
-  <section aria-labelledby="crowned">
-    <h2 id="crowned">The crowned</h2>
-    <p class="lede">My picks. A blue “report locked” chip means the crown is provisional until the documents arrive.</p>
-    <div class="podium" id="podium"></div>
-    <div class="minis" id="minis"></div>
-  </section>
+  <details class="panel" id="settings">
+    <summary>Your money &amp; what matters (weights)</summary>
+    <div class="grid2">
+      <div>
+        <h2>Your money</h2>
+        <div class="num-in"><label for="cash">Cash you put down (kr). Blank = the 5% minimum</label><input type="number" id="cash" min="0" step="10000" placeholder="5%"></div>
+        <div class="num-in"><label for="rk">Mortgage rate incl. fee (%)</label><input type="number" id="rk" step="0.1" value="4.6"></div>
+        <div class="num-in"><label for="bank">Bank loan rate (%)</label><input type="number" id="bank" step="0.1" value="6.5"></div>
+        <div class="num-in"><label for="ded">Interest tax deduction (%)</label><input type="number" id="ded" step="1" value="30"></div>
+        <div class="num-in"><label for="adv">Buyer's advisor (kr)</label><input type="number" id="adv" step="1000" value="12000"></div>
+        <p class="note">Mortgage (realkredit) covers up to 80% over 30 years, and a 20-year bank loan covers the rest. The mortgage rate is interest plus about 0.7% fee (bidrag). Your values are remembered in this browser.</p>
+      </div>
+      <div>
+        <h2>Weights for the total score</h2>
+        <div id="weights"></div>
+        <p class="note">0 = ignore. Every score is 0–10, higher is better.</p>
+      </div>
+    </div>
+  </details>
 
-  <section aria-labelledby="board">
-    <h2 id="board">Scoreboard</h2>
-    <p class="lede">Every category is scored 0–10, and higher is better. The total is the average. A “?” means the renovation score is my guess because the report isn't public yet. Click a column to sort, or a house to jump to its card.</p>
-    <div class="tablewrap"><table id="table"></table></div>
-  </section>
+  <div class="tablewrap">
+    <table>
+      <thead><tr id="thead"></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
 
-  <section aria-labelledby="fate">
-    <h2 id="fate">Fallen &amp; on thin ice</h2>
-    <div class="minis" id="fallen"></div>
-  </section>
-
-  <section aria-labelledby="req">
-    <h2 id="req">Which documents to request first</h2>
-    <p class="lede">Nothing has been requested yet. This is the order I'd go in once you decide to share your details with the agents.</p>
-    <ol class="req" id="reqlist"></ol>
-  </section>
-
-  <section aria-labelledby="tribs">
-    <h2 id="tribs">All tributes</h2>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section aria-labelledby="rules">
-    <h2 id="rules">How the scoring works</h2>
-    <p class="lede">The categories are the same every round, so rank changes between rounds mean something. Repair estimates are rough guesses for comparison only, not quotes and not financial advice.</p>
-    <div class="rules" id="rulelist"></div>
-  </section>
-  <footer id="foot"></footer>
-</main>
+  <footer>
+    Built on <span id="built"></span> from each house's sales documents: sales prospectus, condition report, electrical report and energy label.
+    Sales potential is the average of how easy the house would be to sell again and how likely the deal is to make money.
+    Running costs are the owner costs (ejerudgift) plus heating, without water and household electricity.
+    Loans, move-in cash and repairs are rough estimates, not quotes and not financial advice; check them with your bank and a buyer's advisor.
+    A <b>?</b> means the condition and electrical reports aren't out yet, so the number is a guess.
+  </footer>
+</div>
 
 <script>
-(() => {
-  const G = window.GAMES;
-  if (!G) { document.querySelector('main').innerHTML = '<p>No games data yet. Run scanner/games/games.py.</p>'; return; }
-  const V = G.verdict || {};
-  const byId = id => G.rows.find(r => r.id.startsWith(id));
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const kr = n => n == null ? '–' : (n / 1e6).toFixed(n % 1e5 ? 3 : 2).replace(/0+$/, '').replace(/\.$/, '') + 'M kr';
-  const img = r => r.image ? r.image.replace('1440x960', '600x400') : '';
-  const slug = r => 'h-' + r.id.slice(0, 8);
-  const thumb = (r, cls) => img(r) ? `<a class="${cls}" href="#${slug(r)}" tabindex="-1" aria-hidden="true"><img src="${esc(img(r))}" alt="" width="600" height="400" loading="lazy"></a>` : '';
-  const short = a => a.split(',')[0];
-  const place = a => { const p = a.split(','); return p.slice(1).join(',').trim(); };
+const D = window.BOL || {rows: []};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const kr = n => n == null || isNaN(n) ? "–" : Math.round(n).toLocaleString("da-DK");
+const k = n => n == null ? "–" : Math.round(n / 1000).toLocaleString("da-DK") + "k";
+const clamp = x => Math.max(0, Math.min(10, x));
+const r1 = x => (Math.round(x * 10) / 10).toFixed(1);
 
-  const crowns = new Set((V.winners || []).map(w => byId(w.id)?.id));
-  const fallen = new Set((V.fallen || []).map(w => byId(w.id)?.id));
-  const ice = new Set((V.on_thin_ice || []).map(w => byId(w.id)?.id));
+const CRIT = [
+  ["sales", "Sales potential", 2], ["distance", "Distance to work", 1], ["running", "Running cost", 1],
+  ["civ", "Civilization", 1], ["gym", "Gym nearby", 1], ["art", "Art classes nearby", 1],
+  ["space", "Room for gym/studio", 1], ["condition", "Condition", 1],
+];
+const store = {get(key){try{return JSON.parse(localStorage.getItem("bol:" + key))}catch{return null}}, set(key, v){try{localStorage.setItem("bol:" + key, JSON.stringify(v))}catch{}}};
+const W = Object.assign(Object.fromEntries(CRIT.map(c => [c[0], c[2]])), store.get("w") || {});
 
-  document.getElementById('roundline').textContent = `Round ${G.round} · ${new Date(G.date).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})}`;
-  document.getElementById('eyebrow').textContent = `Round ${G.round} · ${G.rows.length} tributes`;
-  document.getElementById('headline').textContent = V.headline || 'House Hunger Games';
-  document.getElementById('intro').textContent = V.intro || '';
-  document.title = `House Hunger Games · Round ${G.round}`;
+const annuity = (P, rate, years) => { if (P <= 0) return 0; const r = rate / 100 / 12, n = years * 12; return r ? P * r / (1 - Math.pow(1 + r, -n)) : P / n; };
 
-  const facts = r => [
-    `<span class="chip">${kr(r.price)}</span>`,
-    `<span class="chip">${r.size} m²</span>`,
-    r.drive ? `<span class="chip">${r.drive.min} min</span>` : '',
-    r.year ? `<span class="chip">${r.year}</span>` : '',
-    r.energy ? `<span class="chip">Label ${esc(r.energy)}</span>` : '',
-    r.docs ? '<span class="chip okr">Report checked</span>' : '<span class="chip warn">Report locked</span>',
-  ].join('');
+function money(h) {
+  const cashIn = parseFloat($("cash").value);
+  const min5 = Math.ceil(h.price * 0.05 / 1000) * 1000;
+  const cash = isNaN(cashIn) || cashIn <= 0 ? min5 : Math.min(cashIn, h.price);
+  const short = cash < min5 ? min5 - cash : 0;
+  const down = Math.max(cash, min5);
+  const rkAmt = Math.min(h.price * 0.8, h.price - down);
+  const bankAmt = Math.max(0, h.price - down - rkAmt);
+  const rkRate = +$("rk").value || 0, bankRate = +$("bank").value || 0, ded = (+$("ded").value || 0) / 100;
+  const brutto = annuity(rkAmt, rkRate, 30) + annuity(bankAmt, bankRate, 20);
+  const interestYear = rkAmt * rkRate / 100 + bankAmt * bankRate / 100;
+  const netto = brutto - ded * interestYear / 12;
+  const costs = [
+    ["Down payment", down],
+    ["Title deed registration (1,850 + 0.6%)", 1850 + h.price * 0.006],
+    ["Mortgage deed registration (1,825 + 1.25%)", 1825 + rkAmt * 0.0125],
+    ...(bankAmt > 0 ? [["Bank deed registration (1,825 + 1.25%)", 1825 + bankAmt * 0.0125], ["Bank loan fees", 5000]] : []),
+    ["Mortgage fees + brokerage", 4000 + rkAmt * 0.0015],
+    ["Buyer's advisor", +$("adv").value || 0],
+    ["Half the ownership-change insurance", h.ejerskifte_half || 0],
+    [h.fix_known ? "Must-fix repairs from the reports" : "Repairs (guess: reports not out yet)", h.fix_kr || 0],
+    ["Moving & small stuff", 10000],
+  ];
+  const moveIn = costs.reduce((s, c) => s + c[1], 0);
+  const running = (h.ejerudgift || 0) + (h.heat_year || 0) / 12;
+  return {down, short, rkAmt, bankAmt, brutto, netto, costs, moveIn, running, total: running + netto};
+}
 
-  // podium
-  const medals = ['', '1', '2', '3'];
-  document.getElementById('podium').innerHTML = (V.winners || []).map(w => {
-    const r = byId(w.id); if (!r) return '';
-    return `<article class="win p${w.place}">
-      <div class="ph">${img(r) ? `<img src="${esc(img(r))}" alt="${esc(short(r.address))}" width="600" height="400" loading="lazy">` : ''}
-        <span class="medal"><i aria-hidden="true">${medals[w.place]}</i>${esc(w.title)}</span></div>
-      <div class="body">
-        <h3><a href="#${slug(r)}">${esc(short(r.address))}</a><br><small style="color:var(--muted);font-weight:500">${esc(place(r.address))}</small></h3>
-        <div class="chips">${facts(r)}</div>
-        <p>${esc(w.why)}</p>
-        <p class="but"><b>But:</b> ${esc(w.but)}</p>
-        <div class="foot"><span>Scoreboard #${r.rank}</span><span class="big">${r.overall.toFixed(1)}</span></div>
-      </div></article>`;
-  }).join('');
+function scores(h, m) {
+  const s = {};
+  s.sales = (h.resale + h.profit) / 2;
+  s.distance = clamp(10 - ((h.drive_min ?? 45) - 25) * 0.45);
+  s.running = clamp((3500 - m.running) / 160);
+  s.civ = h.civ; s.gym = h.gym; s.art = h.art; s.space = h.space;
+  s.condition = h.fix_known ? clamp(10 - (h.fix_kr || 0) / 8000 - (h.cond?.K3 || 0)) : 5;
+  let tw = 0, sum = 0;
+  for (const [key] of CRIT) { tw += W[key]; sum += W[key] * s[key]; }
+  s.total = tw ? sum / tw : 0;
+  return s;
+}
 
-  const mini = (tag, items) => items.map(w => {
-    const r = byId(w.id); if (!r) return '';
-    return `<div class="mini">${thumb(r, 'thumb')}<div class="txt"><div class="tag">${tag}</div><b><a href="#${slug(r)}">${esc(short(r.address))}</a> <span style="color:var(--muted);font-weight:500">· #${r.rank}</span></b><p>${esc(w.why)}</p></div></div>`;
-  }).join('');
-  document.getElementById('minis').innerHTML =
-    mini('Honourable mention', V.honourable || []) +
-    (V.algorithm_pick ? mini('The algorithm\'s pick (not mine)', [V.algorithm_pick]) : '');
-  document.getElementById('fallen').innerHTML = mini('Fallen', V.fallen || []) + mini('On thin ice', V.on_thin_ice || []);
-  document.getElementById('reqlist').innerHTML = (V.request_order || []).map(w => {
-    const r = byId(w.id); if (!r) return '';
-    return `<li>${thumb(r, 'reqthumb')}<b><a href="${esc(r.ad)}" target="_blank" rel="noopener">${esc(short(r.address))}</a></b> <span>· ${esc(r.realtor || '')}</span><br><span>${esc(w.why)}</span></li>`;
-  }).join('');
+const cls = v => v >= 7 ? "s-hi" : v >= 4.5 ? "s-md" : "s-lo";
+const pill = (v, guess) => `<span class="pill ${cls(v)}">${r1(v)}${guess ? '<span class="q" title="Guess: reports not out yet">?</span>' : ""}</span>`;
+const fullDocs = h => h.docs.includes("tilstandsrapport") && h.docs.includes("elinstallationsrapport");
 
-  // scoreboard
-  const cats = G.categories;
-  const shade = v => `color-mix(in oklab, var(--good-bg) ${v * 10}%, var(--bad-bg))`;
-  let sortKey = 'overall';
-  const table = document.getElementById('table');
-  const renderTable = () => {
-    const rows = [...G.rows].sort((a, b) => sortKey === 'overall' ? b.overall - a.overall : (b.scores[sortKey] - a.scores[sortKey]) || (b.overall - a.overall));
-    const head = `<thead><tr><th scope="col">#</th><th scope="col" style="text-align:start">House</th>${cats.map(c => `<th scope="col"><button type="button" data-k="${c.key}" aria-sort="${sortKey === c.key ? 'descending' : 'none'}" title="${esc(c.how)}">${esc(c.name)}</button></th>`).join('')}<th scope="col"><button type="button" data-k="overall" aria-sort="${sortKey === 'overall' ? 'descending' : 'none'}">Total</button></th></tr></thead>`;
-    const body = rows.map(r => {
-      let d = '<span class="delta new">new</span>';
-      if (r.prev_rank) { const m = r.prev_rank - r.rank; d = m > 0 ? `<span class="delta up">▲${m}</span>` : m < 0 ? `<span class="delta down">▼${-m}</span>` : '<span class="delta">–</span>'; }
-      if (G.round === 1) d = '';
-      const cls = crowns.has(r.id) ? 'crown' : fallen.has(r.id) ? 'fallen' : '';
-      return `<tr class="${cls}"><td class="rank">${r.rank}${d}</td>
-        <td class="house"><div class="sbhouse">${thumb(r, 'sbthumb')}<div><a href="#${slug(r)}">${esc(short(r.address))}</a><small>${esc(place(r.address))} · ${kr(r.price)}</small></div></div></td>
-        ${cats.map(c => { const v = r.scores[c.key]; const q = c.key === 'renovation' && !r.docs ? ' q' : ''; return `<td class="s"><span class="${q.trim()}" style="background:${shade(v)}">${v.toFixed(1)}</span></td>`; }).join('')}
-        <td class="total">${r.overall.toFixed(1)}</td></tr>`;
-    }).join('');
-    table.innerHTML = head + `<tbody>${body}</tbody>`;
-    table.querySelectorAll('th button').forEach(b => b.addEventListener('click', () => { sortKey = b.dataset.k; renderTable(); table.querySelector(`th button[data-k="${sortKey}"]`).focus(); }));
-  };
-  renderTable();
+// [key, header, sort value, hint, default direction (1 = low first)]
+const COLS = [
+  ["house", "House", r => r.h.short, "", 1],
+  ["total", "Score", r => r.s.total, "weighted", -1],
+  ["sales", "Sales potential", r => r.s.sales, "resale · profit", -1],
+  ["price", "Price", r => r.h.price, "kr", 1],
+  ["moveIn", "Move-in cash", r => r.m.moveIn, "kr, rough", 1],
+  ["loan", "Loan / month", r => r.m.netto, "after tax", 1],
+  ["running", "Running / month", r => r.m.running, "owner costs + heat", 1],
+  ["totalm", "Total / month", r => r.m.total, "loan + running", 1],
+  ["distance", "Drive", r => r.h.drive_min, "to work", 1],
+  ["civ", "Civ.", r => r.s.civ, "", -1],
+  ["gym", "Gym", r => r.s.gym, "nearby", -1],
+  ["art", "Art", r => r.s.art, "nearby", -1],
+  ["space", "Room", r => r.s.space, "gym/studio", -1],
+  ["condition", "Condition", r => r.s.condition, "reports", -1],
+];
+let sortKey = store.get("sort") || "total", sortDir = store.get("dir") || -1;
+const open = new Set();
 
-  // tribute cards
-  const amen = {supermarket: 'Supermarket', school: 'School', childcare: 'Childcare', doctor: 'Doctor/pharmacy', food: 'Café/restaurant', gym: 'Gym/sports', train: 'Train'};
-  const m = n => n == null ? 'none within 3 km' : n < 1000 ? `${n} m` : `${(n / 1000).toFixed(1)} km`;
-  document.getElementById('grid').innerHTML = G.rows.map(r => {
-    const st = crowns.has(r.id) ? '<span class="status crown">Crowned</span>' : fallen.has(r.id) ? '<span class="status fallen">Fallen</span>' : ice.has(r.id) ? '<span class="status ice">On thin ice</span>' : '';
-    const bars = cats.map(c => { const v = r.scores[c.key]; const k = v < 4 ? 'lo' : v < 6.5 ? 'md' : ''; const q = c.key === 'renovation' && !r.docs ? '?' : ''; return `<span class="lbl">${esc(c.name)}</span><span class="bar" role="img" aria-label="${esc(c.name)} ${v} out of 10"><i class="${k}" style="width:${v * 10}%"></i></span><span class="v">${v.toFixed(1)}${q}</span>`; }).join('');
-    const space = [r.garage_m2 ? `garage ${r.garage_m2} m²` : '', r.outbuilding_m2 ? `outbuilding ${r.outbuilding_m2} m²` : '', r.basement ? `basement ${r.basement} m²` : ''].filter(Boolean).join(', ') || 'no garage, outbuilding or basement in BBR';
-    return `<article class="trib" id="${slug(r)}">
-      <div class="ph">${img(r) ? `<img src="${esc(img(r))}" alt="${esc(short(r.address))}" width="600" height="400" loading="lazy">` : ''}<span class="rankpill">#${r.rank} · ${r.overall.toFixed(1)}</span>${st}</div>
-      <div class="body">
-        <h3>${r.liked ? '♥ ' : ''}${esc(short(r.address))}<br><small style="color:var(--muted);font-weight:500">${esc(place(r.address))}</small></h3>
-        <div class="chips">${facts(r)}</div>
-        <p class="note">${esc(r.note)}</p>
-        <div class="bars">${bars}</div>
-        <details><summary>The facts</summary><ul>
-          <li>${r.rooms} rooms, ${r.baths} bath${r.baths > 1 ? 's' : ''}, plot ${r.plot?.toLocaleString('da-DK')} m²</li>
-          <li>Gym/studio space: ${esc(space)}</li>
-          <li>Heating: ${esc(r.heating || '?')}${r.heating_extra && !/ingen/i.test(r.heating_extra) ? ' + ' + esc(r.heating_extra) : ''}; roof: ${esc(r.roof || '?')}</li>
-          <li>${r.per_m2?.toLocaleString('da-DK')} kr/m² vs ${r.zip_m2?.toLocaleString('da-DK') ?? '?'} kr/m² median for villas listed in the zip code</li>
-          <li>Listed ${r.days_on_market} days${r.price_change_pct ? `, price ${r.price_change_pct}%` : ''} · ${esc(r.realtor || '')}</li>
-          <li>Repair/upgrade guess: ${r.extra_kr ? '~' + (r.extra_kr / 1000) + 'k kr' : 'none'} (not a quote)</li>
-          ${r.repairs ? `<li>Report: ${esc(r.repairs)}</li>` : ''}
-          ${Object.entries(amen).map(([k, n]) => `<li>${n}: ${m(r.amenities[k]?.near)}${r.amenities[k]?.name ? ' (' + esc(r.amenities[k].name) + ')' : ''}</li>`).join('')}
-        </ul></details>
-        <div class="links"><a href="${esc(r.ad)}" target="_blank" rel="noopener">Agent ad</a><a href="${esc(r.boligsiden)}" target="_blank" rel="noopener">Boligsiden</a></div>
-      </div></article>`;
-  }).join('');
+function cell(key, r) {
+  const {h, m, s} = r;
+  switch (key) {
+    case "house": return `<div class="house">${h.image ? `<img src="${esc(h.image)}" alt="" loading="lazy" width="64" height="46">` : ""}<div><b>${esc(h.short)}</b><span>${h.size} m² · ${h.rooms ?? "?"} rooms · ${esc(String(h.built).slice(0, 4))} · label ${esc(h.energy)}</span></div></div>`;
+    case "total": return `<span class="score ${cls(s.total)}">${r1(s.total)}</span>`;
+    case "sales": return `${pill(s.sales)}<span class="two">${h.resale} · ${h.profit}</span>`;
+    case "price": return `${kr(h.price)}<span class="two">${kr(h.per_m2)}/m²</span>`;
+    case "moveIn": return `${kr(m.moveIn)}${m.short ? `<span class="two warn">needs ${kr(m.short)} more</span>` : `<span class="two">${kr(m.down)} down</span>`}`;
+    case "loan": return `${kr(m.netto)}<span class="two">${kr(m.brutto)} before tax</span>`;
+    case "running": return `${kr(m.running)}<span class="two">${kr(h.ejerudgift)} + ${kr(h.heat_year / 12)} heat</span>`;
+    case "totalm": return `<b>${kr(m.total)}</b>`;
+    case "distance": return `${h.drive_min} min<span class="two">${h.drive_km} km · ${r1(s.distance)}</span>`;
+    case "civ": return pill(s.civ);
+    case "gym": return pill(s.gym);
+    case "art": return pill(s.art);
+    case "space": return pill(s.space);
+    case "condition": return `${pill(s.condition, !h.fix_known)}<span class="two">${fullDocs(h) ? `K3 ${h.cond.K3 ?? 0} · K2 ${h.cond.K2 ?? 0}` : "reports pending"}</span>`;
+  }
+}
 
-  document.getElementById('rulelist').innerHTML = cats.map(c => `<div class="rule"><b>${esc(c.name)}</b><span>${esc(c.how)}</span></div>`).join('');
-  document.getElementById('foot').textContent = `Round ${G.round}, ${G.date}. Data from Boligsiden, BBR and OpenStreetMap. Repair costs and scores are estimates for comparison only, not financial advice.`;
-})();
+function detail(r) {
+  const {h, m} = r;
+  const li = a => (a || []).map(x => `<li>${esc(x)}</li>`).join("");
+  const issues = h.issues.length
+    ? h.issues.map(i => `<li><span class="g-${esc(i.grade)}">${esc(i.grade)}</span> ${esc(i.text)}${i.kr ? ` <span class="note">(~${k(i.kr)})</span>` : ""}</li>`).join("")
+    : `<li>${fullDocs(h) ? "No K3/K2 items." : esc(h.docs_note || "Condition report not out yet.")}</li>`;
+  const el = h.el.red != null
+    ? `<p class="why"><b>Electrical</b> ${h.el.red} fire/critical · ${h.el.orange} shock/serious · ${h.el.other} other</p>`
+    : `<p class="why"><b>Electrical</b> report not out yet</p>`;
+  const near = x => !x ? "" : Array.isArray(x)
+    ? x.slice(0, 3).map(a => `<li>${esc(a.name)}${a.approx_km ? ` · ~${esc(a.approx_km)} km` : ""}${a.source ? ` · <a href="${esc(a.source)}" target="_blank" rel="noopener">link</a>` : ""}</li>`).join("")
+    : `<li>${esc(x.name)}${x.approx_driving_km ? ` · ~${esc(x.approx_driving_km)} km` : ""}</li>`;
+  return `<div class="dgrid">
+    <div>
+      <p class="verdict">${esc(h.verdict)}</p>
+      <p class="why"><b>Resale ${h.resale}</b> ${esc(h.resale_why)}</p>
+      <p class="why"><b>Profit ${h.profit}</b> ${esc(h.profit_why)}</p>
+      <p class="why"><b>Civ. ${h.civ}</b> ${esc(h.civ_why)}</p>
+      <p class="why"><b>Room ${h.space}</b> ${esc(h.space_why)}</p>
+      <p class="why"><b>Gym ${h.gym}</b> ${esc(h.gym_why)}</p>
+      <p class="why"><b>Art ${h.art}</b> ${esc(h.art_why)}</p>
+      <p class="why"><b>Listed</b> ${h.days_listed ?? "?"} days${h.price_cut_pct ? ` · price cut ${Math.abs(h.price_cut_pct)}%` : ""} · area median ${kr(h.zip_median_m2)} kr/m²</p>
+      <div class="links">${h.ad ? `<a href="${esc(h.ad)}" target="_blank" rel="noopener">Ad</a>` : ""}${h.boligsiden ? `<a href="${esc(h.boligsiden)}" target="_blank" rel="noopener">Boligsiden</a>` : ""}<a href="index.html">On the map</a></div>
+    </div>
+    <div>
+      <h2>Move-in cash (rough)</h2>
+      <div class="kv">${m.costs.map(([t, v]) => `<span>${esc(t)}</span><span>${kr(v)}</span>`).join("")}<span class="tot">Total</span><span class="tot">${kr(m.moveIn)}</span></div>
+      <h2 style="margin-top:14px">Loans &amp; monthly</h2>
+      <div class="kv">
+        <span>Mortgage, 30 years</span><span>${kr(m.rkAmt)}</span>
+        <span>Bank loan, 20 years</span><span>${kr(m.bankAmt)}</span>
+        <span>Loan payment before / after tax</span><span>${kr(m.brutto)} / ${kr(m.netto)}</span>
+        <span>Agent's own example, before / after tax</span><span>${kr(h.agent_fin.brutto)} / ${kr(h.agent_fin.netto)}</span>
+        <span>Owner costs (ejerudgift)</span><span>${kr(h.ejerudgift)}</span>
+        <span>Heating</span><span>${kr(h.heat_year / 12)}</span>
+        <span class="tot">Total per month</span><span class="tot">${kr(m.total)}</span>
+      </div>
+      <p class="note">${esc(h.heat_note)}${h.upgrade_kr ? ` Planned upgrade, not in the move-in cash: ~${k(h.upgrade_kr)} (heat pump).` : ""}</p>
+    </div>
+    <div>
+      <h2>Condition report${h.cond_date ? ` (${esc(h.cond_date)})` : ""}</h2>
+      <ul>${issues}</ul>
+      ${el}
+      <h2 style="margin-top:14px">Watch out / harder to sell</h2><ul>${li(h.minus.slice(0, 7))}</ul>
+      <h2 style="margin-top:14px">Selling points</h2><ul>${li(h.plus.slice(0, 6))}</ul>
+      <h2 style="margin-top:14px">Gym &amp; art nearby</h2><ul>${near(h.gym_near)}${near(h.art_near)}</ul>
+    </div>
+  </div>`;
+}
+
+function render() {
+  const rows = D.rows.map(h => { const m = money(h); return {h, m, s: scores(h, m)}; });
+  const q = $("q").value.trim().toLowerCase();
+  const vis = rows.filter(({h, m, s}) =>
+    (!q || (h.address + " " + h.short).toLowerCase().includes(q)) &&
+    h.price <= +$("maxPrice").value && (h.drive_min ?? 99) <= +$("maxDrive").value &&
+    m.total <= +$("maxMonth").value && s.sales >= +$("minSales").value &&
+    (!$("fullDocs").checked || fullDocs(h)) && (!$("gymNear").checked || h.gym >= 7));
+  const col = COLS.find(c => c[0] === sortKey) || COLS[1];
+  vis.sort((a, b) => { const x = col[2](a), y = col[2](b); return (typeof x === "string" ? x.localeCompare(y) : x - y) * sortDir; });
+  $("thead").innerHTML = COLS.map(([key, name, , hint]) =>
+    `<th scope="col" aria-sort="${key === sortKey ? (sortDir > 0 ? "ascending" : "descending") : "none"}"><button type="button" data-k="${key}">${esc(name)}</button>${hint ? `<small>${esc(hint)}</small>` : ""}</th>`).join("");
+  $("tbody").innerHTML = vis.length ? vis.map(r => {
+    const isOpen = open.has(r.h.id);
+    return `<tr class="main" tabindex="0" data-id="${esc(r.h.id)}" aria-expanded="${isOpen}">${COLS.map(c => `<td class="num">${cell(c[0], r)}</td>`).join("")}</tr>` +
+      (isOpen ? `<tr class="detail"><td colspan="${COLS.length}">${detail(r)}</td></tr>` : "");
+  }).join("") : `<tr><td colspan="${COLS.length}" class="empty">No house matches these filters.</td></tr>`;
+  $("sub").textContent = `${vis.length} of ${D.rows.length} houses from your bol folder. Sort by any column; click a house for the reasoning, the report findings and the move-in breakdown.`;
+  $("maxPriceL").textContent = kr(+$("maxPrice").value) + " kr";
+  $("maxDriveL").textContent = $("maxDrive").value + " min";
+  $("maxMonthL").textContent = kr(+$("maxMonth").value) + " kr";
+  $("minSalesL").textContent = $("minSales").value;
+}
+
+$("weights").innerHTML = CRIT.map(([key, name]) =>
+  `<label class="wt"><span>${esc(name)}</span><input type="range" min="0" max="3" step="0.5" value="${W[key]}" data-w="${key}"><b id="w-${key}">${W[key]}</b></label>`).join("");
+$("weights").addEventListener("input", e => {
+  const key = e.target.dataset.w; if (!key) return;
+  W[key] = +e.target.value; $("w-" + key).textContent = W[key]; store.set("w", W); render();
+});
+
+const defaults = {maxPrice: 2200000, maxDrive: 50, maxMonth: 16000, minSales: 0};
+for (const [id, v] of Object.entries(defaults)) $(id).value = store.get(id) ?? v;
+for (const id of ["fullDocs", "gymNear"]) $(id).checked = !!store.get(id);
+for (const id of ["cash", "rk", "bank", "ded", "adv"]) { const v = store.get(id); if (v != null && v !== "") $(id).value = v; }
+document.querySelectorAll("input").forEach(el => { if (el.dataset.w) return; el.addEventListener("input", () => {
+  store.set(el.id, el.type === "checkbox" ? el.checked : el.value); render();
+}); });
+
+$("thead").addEventListener("click", e => {
+  const b = e.target.closest("button[data-k]"); if (!b) return;
+  const key = b.dataset.k;
+  sortDir = key === sortKey ? -sortDir : COLS.find(c => c[0] === key)[4];
+  sortKey = key; store.set("sort", sortKey); store.set("dir", sortDir); render();
+});
+const toggle = tr => { const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); render(); document.querySelector(`tr.main[data-id="${CSS.escape(id)}"]`)?.focus(); };
+$("tbody").addEventListener("click", e => { if (e.target.closest("a")) return; const tr = e.target.closest("tr.main"); if (tr) toggle(tr); });
+$("tbody").addEventListener("keydown", e => { const tr = e.target.closest("tr.main"); if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(tr); } });
+$("built").textContent = D.built;
+render();
 </script>
 </body>
 </html>

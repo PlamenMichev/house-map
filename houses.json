@@ -29,17 +29,20 @@
         }
       },
       "pros": [
-        "Cheapest-to-run: 1.130 kr/month owner costs, energy label B",
-        "Renovated 1997, single level with underfloor heating",
-        "Low maintenance – suits a first-time buyer",
-        "Path straight to nature, school and kindergarten; shops, Tungelundbadet pool nearby",
-        "Carport, shed and two hedged terraces"
+        "Energy label B with low heating cost (fjernvarme, ~9,100 kr/yr)",
+        "Single-storey, all on one level, underfloor heating, easy to maintain",
+        "Low ejerudgift (1,130 kr/md) and low price (1,545,000 kr)",
+        "Roof tiles from 2018, no K3 items in condition report (4 yellow K2, 1 grey K1)",
+        "Carport, shed, two terraces, large tiled driveway",
+        "Quiet small cul-de-sac with path to nature, school and kindergarten; short distance to shops and swimming/activity centre"
       ],
       "cons": [
-        "Smallest home on the list: 91 m², only 2 bedrooms",
-        "Tiny plot (278 m²) and shared terrace-house setting",
-        "~37 min drive to Katrinebjergvej",
-        "Highest price per m² of the Thorsø-area options (~17k kr/m²)"
+        "Terraced house (rækkehus) with shared party walls; wall in skel not inspected",
+        "Small plot 278 m2 and only 91 m2 living area with 2 bedrooms, 1 bathroom",
+        "Servitut 1.9.1988 on fjernvarme/anlæg with 'Resp lån i off midler' (public loan) - ask what it implies",
+        "Many electrical defects incl. non-tripping RCD, fire risk in panel; must be fixed and not covered by ejerskifteforsikring",
+        "Carport has blown panes and aged felt; wood decay in front door and windows",
+        "Flat roof sections with dome skylight"
       ],
       "curated": true,
       "added": "2026-11-26",
@@ -1467,10 +1470,31 @@
         ]
       ],
       "repairs": {
-        "status": "not_public",
-        "summary": "John Frandsen doesn't publish the condition report online. Request the sales material from the agent (name, email, phone) to see it.",
-        "items": [],
-        "checked": "2026-11-26",
+        "status": "report",
+        "summary": "Condition report (2026-11-04 (besigtigelse; report valid 06.11.2026-06.05.2027)): 0 critical, 4 serious, 1 minor, 0 to investigate. Must-fix budget ~40k kr. Cheapest to own and run with a clean report (4 small K2s), but tiny, no room for a gym or studio, and priced high for Thorsø.",
+        "items": [
+          [
+            "SERIOUS",
+            "Dwelling - windows/doors: Wood decay in windows several places (e.g. southwest) and in frame of the front door; expected to worsen long term"
+          ],
+          [
+            "SERIOUS",
+            "Dwelling - windows: Sealant around small windows (southwest) has lost elasticity and cracked; risk of moisture ingress long term"
+          ],
+          [
+            "SERIOUS",
+            "Carport - roof: Roofing felt beginning to wear/age; will worsen long term"
+          ],
+          [
+            "SERIOUS",
+            "Shed (udhus) - door: Wood decay in the exterior door; expected to worsen long term"
+          ],
+          [
+            "ELECTRICAL",
+            "Electrical report: 12 findings (1 fire/critical, 6 shock/serious). Budget ~22k kr."
+          ]
+        ],
+        "checked": "2026-11-30",
         "docs": []
       }
     },
@@ -2638,7 +2662,8 @@
             "url": "https://lokalbolig.mindworking.eu/api/Public/Documents/e7f92009-c599-4d46-a56e-adb1003e0d9c"
           }
         ]
-      }
+      },
+      "removed": true
     },
     {
       "url": "https://danbolig.dk/bolig/randers/8870/villa/2740002682-274/",
@@ -2664,18 +2689,20 @@
         }
       },
       "pros": [
-        "Report: 4 kW solar panels (2022)",
-        "Move-in ready, 144 m² over two floors with field views",
-        "3 bedrooms + landing usable as office / 4th bedroom, guest toilet",
-        "45 m² carport with insulated 3-room shed (workshop/hobby)",
-        "Enclosed garden with three terraces; bus nearby"
+        "Energy label A2010 valid until 2033",
+        "4 kW solar panels (2022) with surplus production",
+        "Large 831 m2 closed garden, three terraces, field views",
+        "Quiet closed road, children's neighbourhood",
+        "No wood stove, no oil tank, no registered soil pollution; separate sewer system (separatkloakeret)",
+        "No grundejerforening fees"
       ],
       "cons": [
-        "Report: condition report not ready yet. Wait for it before bidding",
-        "Report: energy label mismatch – listing says A2010, but the 2023 energy-label report says D (district heating ~18,900 kr/yr). Ask the agent",
-        "~34 min / 40 km drive each way",
-        "Small village – shopping in Laurbjerg/Langå/Randers",
-        "Built 1968; bedrooms upstairs"
+        "Landzone (rural, Jebjerg village)",
+        "Tilstandsrapport and elinstallationsrapport not yet available (under preparation)",
+        "Drivhus ~8 m2 not registered in BBR",
+        "Servitut: mandatory continued connection to district heating",
+        "Private fællesvej (privat fælles) access road, so shared maintenance likely",
+        "Small village, bus connection only; shops in Laurbjerg/Langå/Randers"
       ],
       "curated": true,
       "added": "2026-11-26",
@@ -4000,14 +4027,9 @@
       ],
       "repairs": {
         "status": "pending",
-        "summary": "Condition and electrical reports are still being prepared (the brochure says they'll be ready before a purchase agreement). The listing says energy label A2010, but the 2023 energy-label report says D. The brochure lists a 4 kW solar installation from 2022. A greenhouse (~8 m²) isn't registered in BBR.",
-        "items": [
-          [
-            "NOTE",
-            "Energy-label report (2023): label D, district heating ~18,900 kr/yr. Only suggestion is attic insulation (10.000 kr, saves ~300 kr/yr)."
-          ]
-        ],
-        "checked": "2026-11-26",
+        "summary": "Sales prospectus and energy label received; condition and electrical reports are still being made. Most space for the price and cheap to heat for its size, but isolated, and the condition/electrical reports are still being made.",
+        "items": [],
+        "checked": "2026-11-30",
         "docs": [
           {
             "title": "Salgsopstilling",
@@ -5142,7 +5164,8 @@
         "items": [],
         "checked": "2026-11-26",
         "docs": []
-      }
+      },
+      "removed": true
     },
     {
       "url": "https://www.johnfrandsen.dk/sag/34080002193/byvaenget-5-aidt-8881-thorsoe/",
@@ -6395,7 +6418,8 @@
         "items": [],
         "checked": "2026-11-26",
         "docs": []
-      }
+      },
+      "removed": true
     },
     {
       "url": "https://danbolig.dk/bolig/syddjurs/8581/villa/2880001011-288/#plan",
@@ -6421,19 +6445,20 @@
         }
       },
       "pros": [
-        "Report: no critical damages, fully renovated, air-to-water heat pump",
-        "Cheapest: 1.099.000 kr (55k down payment)",
-        "Totally renovated 2021: heat pump, underfloor heating everywhere, new windows",
-        "Field views, spa bath, garage + parking for several cars",
-        "Low owner costs: 1.133 kr/month"
+        "Energy label B, valid to 2036, heat pump + floor heating in whole house, 3-layer windows",
+        "Fully renovated in 2021, so old-house shell with new systems",
+        "No K3 items in the tilstandsrapport; only 1 yellow (K2) and 2 grey items, all cheap",
+        "Very low price (1.099.000 kr) and low ejerudgift (1.133 kr/md)",
+        "Open fields view, morning sun, large tiled terrace, parking for several cars, garage and udhus",
+        "Ejerskifteforsikring is available; reports valid into 2027"
       ],
       "cons": [
-        "Report: 15 electrical faults incl. missing overcurrent protection. Budget for an electrician",
-        "Longest commute: ~43 min / 48 km each way",
-        "Only 2 bedrooms, 113 m²",
-        "Faces the road (sound-dampening glass hints at traffic)",
-        "Original house from 1906",
-        "Remote: Nimtofte has only a small grocery; double garage across the road is NOT included"
+        "Rural village in landzone (Tøstrup), outside Nimtofte; small buyer pool, car-dependent",
+        "Private water supply (privat vandforsyningsanlæg / vandværk servitut): water costs not in ejerudgift and must be checked",
+        "Road-facing facade with sound-dampening glass suggests road noise; house is a 1906 gable/road-side house",
+        "Servitutter from 1906-1914 including 'årlig grundbyrde' with financial obligations (see akt)",
+        "Drikkevandsinteresser and kirkebyggelinjer apply to the property",
+        "Rats seen outside in ca. 2024 (reported to municipality)"
       ],
       "curated": true,
       "added": "2026-11-26",
@@ -7482,26 +7507,18 @@
       ],
       "repairs": {
         "status": "report",
-        "summary": "Cleanest report: no critical damages, 1 serious (shed). Fully renovated, with an air-to-water heat pump. But the electrical report lists 15 faults, incl. missing overcurrent protection: budget for an electrician.",
+        "summary": "Condition report (2026-09-16): 0 critical, 1 serious, 2 minor, 0 to investigate. Must-fix budget ~18k kr. Lowest price and running costs with a clean report and a heat pump, but the most remote and the hardest to sell again.",
         "items": [
           [
             "SERIOUS",
-            "Shed: the drainage membrane in front of the plinth isn't fixed at the top, so water can get behind it."
-          ],
-          [
-            "MINOR",
-            "No extract ventilation in the guest toilet; flaking plinth plaster on the shed."
+            "Udhus - foundation/sokkel: Drain plate in front of the plinth lacks fixing at the top (e.g. south side); risk of water ingress and damp in the plinth"
           ],
           [
             "ELECTRICAL",
-            "15 faults: no overcurrent protection, fuse board missing covers and labels, badly fitted boxes, flammable material in lamp boxes. Probably a few days' work for an electrician."
-          ],
-          [
-            "NOTE",
-            "Seller saw rats outside in 2024 (reported to the municipality)."
+            "Electrical report: 16 findings (3 fire/critical, 2 shock/serious). Budget ~17k kr."
           ]
         ],
-        "checked": "2026-11-26",
+        "checked": "2026-11-30",
         "docs": [
           {
             "title": "Salgsopstilling",
@@ -8729,7 +8746,8 @@
             "url": "https://danbolig.mindworking.eu/api/Public/Documents/31b7027e-e66f-4d12-a8d2-d0380a27945e"
           }
         ]
-      }
+      },
+      "removed": true
     },
     {
       "url": "https://danbolig.dk/bolig/skanderborg/8660/villa/2990001349-299/",
@@ -10138,7 +10156,8 @@
           }
         ]
       },
-      "liked": true
+      "liked": true,
+      "removed": true
     },
     {
       "url": "https://www.lokalbolig.dk/bolig/villa/randers-sv/8940/b%C3%A6kvejen-7/73-X0000617",
@@ -10164,17 +10183,20 @@
         }
       },
       "pros": [
-        "Report: no critical damage – best report on the list (0 critical, 2 serious, 5 minor)",
-        "Kitchen-family room as the heart of the house, bedrooms in a separate wing",
-        "128 m², 5 rooms, 700 m² plot with south-facing terrace",
-        "Quiet road in Haslund, ~29 min / 35 km drive"
+        "Quiet street in family area; playground, shop, school and daycare nearby; motorway access",
+        "700 m2 plot with south terrace",
+        "Brick single-storey villa, no basement damp risk; no K3",
+        "Windows 2009, bathroom 2019, electrics board 2021",
+        "Energy label C valid to 2036",
+        "Realistic gas bill 12-15k/year"
       ],
       "cons": [
-        "Gas heating (~12,200 kr/yr actual) – the energy label suggests an air-to-water heat pump (128,000 kr, saves 9,600 kr/yr)",
-        "Most expensive of the three: 1,895,000 kr",
-        "Electrical report: 13 faults incl. fire and shock risk (unearthed lamp/dryer, open board entries, cracked socket box)",
-        "Report: soil too high against the wall by the driveway; loose floor tiles under the bathroom sink",
-        "Report: dried cleaning slurry in the attic may contain asbestos – don't touch, ask before any attic work"
+        "Asbestos roof (eternit) with ageing and future costly replacement",
+        "Gas heating; heat pump switch 128,000 kr",
+        "21 elrapport findings incl. 13 fire/shock-risk items",
+        "Pavilion and shed not in BBR (self-built, legality/registration to sort)",
+        "Carport wall at plot boundary not inspected",
+        "Radon class 3 area; drinking water interest area"
       ],
       "curated": true,
       "added": "2026-11-27",
@@ -11379,34 +11401,22 @@
       "type": "Villa",
       "repairs": {
         "status": "report",
-        "summary": "Condition report: 0 critical, 2 serious, 5 minor. Serious: soil too high against the wall by the driveway; loose floor tiles under the bathroom sink. Minor: early wear on roof sheets, cracked cladding, loose stair tile, drain riser frames not approved, possible asbestos in old roof-cleaning slurry in the attic. Electrical: 13 faults incl. fire/shock risk – budget an electrician (typically 5–15k kr). Energy label C, gas heating.",
+        "summary": "Condition report (2026-09-02): 0 critical, 2 serious, 5 minor, 0 to investigate. Must-fix budget ~40k kr. Best all-rounder: shortest drive (29 min), no critical damage, near Randers. Budget for 21 electrical faults, a gas-to-heat-pump switch and an eventual asbestos roof.",
         "items": [
           [
             "SERIOUS",
-            "Soil too high against the outer wall near the driveway."
+            "Foundation/plinth, driveway side: Ground too close to bottom of outer wall in small area; risk of damp and damage long-term"
           ],
           [
             "SERIOUS",
-            "Loose floor tiles under the bathroom sink – may spread."
-          ],
-          [
-            "MINOR",
-            "Roof sheets: early wear along edges (both sides)."
-          ],
-          [
-            "MINOR",
-            "Dried roof-cleaning slurry in the attic may contain asbestos – avoid contact."
+            "Bathroom floor: A few floor tiles loose under the sink; may worsen long-term"
           ],
           [
             "ELECTRICAL",
-            "Electrical report: 13 faults incl. fire and shock risk."
-          ],
-          [
-            "NOTE",
-            "Energy label C: heat pump suggested (128,000 kr → saves 9,600 kr/yr)."
+            "Electrical report: 21 findings (13 fire/critical, 4 shock/serious). Budget ~30k kr."
           ]
         ],
-        "checked": "2026-11-27",
+        "checked": "2026-11-30",
         "docs": [
           {
             "title": "Energimærke",
@@ -11450,17 +11460,20 @@
         }
       },
       "pros": [
-        "Move-in ready: new kitchen-family room, renovated bathroom with underfloor heating, all windows and outer doors replaced",
-        "Energy label B, district heating ~7,600 kr/yr",
-        "Electrical report: just 1 item to check (box behind the bathroom mirror lamp)",
-        "Covered terrace, enclosed low-maintenance garden, carport + shed",
-        "Randers NØ – town life, shops and schools nearby"
+        "Modernised 2018 onwards: kitchen, bath, floors, ceilings, windows and doors",
+        "Fjernvarme; energy label B per salgsopstilling",
+        "Low ejerudgift 1,677 kr/md",
+        "No basement damp risk; no oil tank or asbestos reported (seller says no asbestos)",
+        "Electrical report clean except one 'check further' item, all earlier faults fixed",
+        "Closed low-maintenance garden, covered terrace and carport"
       ],
       "cons": [
-        "Report: 1 critical – roof underlay leaks at roof penetrations. Get a roofer quote before bidding",
-        "Report: 5 serious – flat window sills, no ventilation behind facade boards, uninsulated vent duct in the attic, crooked drain, sagging door",
-        "Compact: 96 m², 3 rooms, 294 m² plot; no garage for a gym",
-        "~35 min / 40 km drive – the longest commute of the three"
+        "Terraced house (rækkehus) with shared walls, plot only 294 m2",
+        "Seller has not lived there herself (owned 9 years, rental) and reports rats found a couple of years ago in hall; rat barrier installed in sewer",
+        "One K3 (leaking underlay at roof penetrations) plus 5 K2 items; K3/K2 items are excluded from ejerskifteforsikring",
+        "Original 1978 roof and underlay past statistical life",
+        "Mandatory membership of Grundejerforeningen MARIENBORGPARKEN (3,000 kr/yr); servitutter incl. Lokalplan 101, fjernvarme document, aviation-obstacle rule; private fællesvej",
+        "Property tax values are provisional (ejendomsskattereform); seller asked to adjust ejendomsværdi to the purchase price, so tax may change"
       ],
       "curated": true,
       "added": "2026-11-27",
@@ -12538,34 +12551,38 @@
       "energy": "B",
       "repairs": {
         "status": "report",
-        "summary": "Condition report: 1 critical, 5 serious, 3 minor. Critical: roof underlay leaks at roof penetrations (water risk – roofer job). Serious: window sills nearly flat, no ventilation at the bottom of the facade boards, uninsulated extraction duct in the attic, crooked/badly joined drain in the utility room, a door that sags. Electrical: 1 item to check. Energy label B; suggestion: more loft insulation (14,400 kr).",
+        "summary": "Condition report (02.06.2026 (valid 03.06.2026-03.12.2026; ref H-26-04037-0110)): 1 critical, 5 serious, 3 minor, 0 to investigate. Must-fix budget ~33k kr. Best town life and cheapest to heat, but small, with a leaking roof underlay (K3) and a rat history. The report expires 3 Dec.",
         "items": [
           [
             "CRITICAL",
-            "Roof underlay leaks at roof penetrations – water damage risk."
+            "Roof space (tagrum), stueplan: Underlay (undertag) leaks at roof penetrations; water ingress could damage underlying parts"
           ],
           [
             "SERIOUS",
-            "Window sills almost flat – water can sit and get behind."
+            "Outer walls: Window sills nearly horizontal; risk of damage behind if sealant fails or with snow/driving rain"
           ],
           [
             "SERIOUS",
-            "No ventilation at bottom of facade boards."
+            "Outer walls: No ventilation at bottom of facade cladding, joint filled; risk of moisture in structure behind"
           ],
           [
             "SERIOUS",
-            "Extraction duct not insulated in the attic (condensation risk)."
+            "Roof space: Exhaust duct from room extraction not insulated; condensation risk (no damage seen)"
           ],
           [
             "SERIOUS",
-            "Drain crooked and not joined properly (little water on floor)."
+            "Bryggers/hall: Floor drain crooked and not joined correctly; minor water exposure"
           ],
           [
             "SERIOUS",
-            "A door sags and is hard to close."
+            "Carport: Door hangs and is hard to close"
+          ],
+          [
+            "ELECTRICAL",
+            "Electrical report: 1 findings (0 fire/critical, 0 shock/serious). Budget ~2k kr."
           ]
         ],
-        "checked": "2026-11-27",
+        "checked": "2026-11-30",
         "docs": [
           {
             "title": "Salgsopstilling - Platanvej 92, 8930 Randers NØ",
@@ -12585,7 +12602,8 @@
           }
         ]
       },
-      "liked": true
+      "liked": true,
+      "monthly": 1677
     },
     {
       "url": "https://home.dk/salg/raekkehus/falkevej-34-8960-randers-soe/sag-6010002121/?utm_campaign=boligsiden&utm_source=boligsiden.dk&utm_medium=referral",
@@ -13894,7 +13912,8 @@
         "items": [],
         "checked": "2026-11-29",
         "docs": []
-      }
+      },
+      "removed": true
     },
     {
       "url": "https://home.dk/salg/huse-villaer/vedsletvej-3-8732-hovedgaard/sag-7210002111/?utm_campaign=boligsiden&utm_source=boligsiden.dk&utm_medium=referral",
@@ -15177,7 +15196,8 @@
         "items": [],
         "checked": "2026-11-29",
         "docs": []
-      }
+      },
+      "removed": true
     },
     {
       "url": "https://danbolig.dk/bolig/randers/8990/villa/4750001306-475/#plan",
@@ -16679,7 +16699,8 @@
           ]
         ],
         "checked": "2026-11-29"
-      }
+      },
+      "removed": true
     },
     {
       "url": "https://home.dk/salg/huse-villaer/tungelund-bakker-21-8881-thorsoe/sag-6080000615/",
@@ -16701,16 +16722,20 @@
         }
       },
       "pros": [
-        "Built 2003 – modern, low-maintenance",
-        "41 m² garage – room for a gym",
-        "Energy label B",
-        "Thorsø: school ~600 m, supermarket ~800 m"
+        "Renovated 2024: new kitchen and bathroom",
+        "Energimærke B with solceller (about 26 m2)",
+        "Large 41 m2 garage with workshop",
+        "Quiet family-friendly area, safe school path via path system, close to shopping, school, børnehave",
+        "Closed, easy-care garden with terraces and view from high position",
+        "Fiberbredbånd; one-plan layout; 813 m2 plot"
       ],
       "cons": [
-        "Report locked (home.dk) – not checked for damage",
-        "Pricey for Thorsø (~15,800 kr/m² vs ~8,100 local median)",
-        "Just listed (3 days) – less room to negotiate",
-        "~38 min / 32.5 km drive"
+        "Natural gas boiler as only heat source; gas heating may become harder to sell as gas is phased out (heat pump suggested, ca. 110.000 kr)",
+        "Servitut from 2002: deklaration om byggepligt, tilbagekøbsret/pligt and forbud mod videresalg i ubebygget stand (likely moot since built, but check)",
+        "Within skovbyggelinje (limits extensions near forest)",
+        "Compulsory membership of grundejerforening (600 kr/yr)",
+        "Grundforbedringsfradrag 72.600 (2024) lapses after 30 years: grundskyld will rise then",
+        "Tilstandsrapport and elinstallationsrapport not yet available; condition unknown"
       ],
       "curated": true,
       "added": "2026-11-29",
@@ -18151,8 +18176,11 @@
       "caseID": "45b2ec33-f0a6-4c8f-8c0e-6567d3a7c258",
       "boligsiden": "https://www.boligsiden.dk/adresse/tungelund-bakker-21-8881-thorsoe",
       "repairs": {
-        "status": "not_public",
-        "summary": "home.dk shares the condition report only after a form with name, email and phone. Not requested yet."
+        "status": "pending",
+        "summary": "Sales prospectus and energy label received; condition and electrical reports are still being made. Most move-in-ready house with the best garage, but you pay for it, it runs on gas (heat pump ~110k), and its condition/electrical reports are still being made.",
+        "items": [],
+        "checked": "2026-11-30",
+        "docs": []
       }
     },
     {
@@ -19627,7 +19655,8 @@
       "repairs": {
         "status": "not_public",
         "summary": "Nybolig (Mit Nybolig login) shares the condition report only after a form with name, email and phone. Not requested yet."
-      }
+      },
+      "removed": true
     },
     {
       "url": "https://www.edc.dk/alle-boliger/villa/8920-randers-nv/laerkevej-6/89105327/?utm_campaign=boligsiden&utm_source=boligsiden.dk&utm_medium=referral",
@@ -20969,7 +20998,8 @@
       "repairs": {
         "status": "not_public",
         "summary": "EDC shares the condition report only after a form with name, email and phone. Not requested yet."
-      }
+      },
+      "removed": true
     },
     {
       "url": "https://hellegade.dk/ejendom/bopladsen-6--8930-randers-noe____8e4b9663-f578-4c4c-a33c-3d73004d1132",
@@ -20994,16 +21024,20 @@
         }
       },
       "pros": [
-        "Energy label A2010 with a heat pump",
-        "162 m², 5 rooms, 2 bathrooms (one en suite)",
-        "Big bright kitchen-family room with island and wood stove",
-        "1,041 m² plot on the edge of Randers"
+        "Energy label A2010, air-water heat pump",
+        "Large plot 1.041 m2, 162 m2 single-storey villa, quiet closed road",
+        "Fully brick (hulmur, 35 cm cavity walls), repointed 2022/2023, woodwork painted 2023",
+        "Two bathrooms, carport, greenhouse, terrace, mature garden",
+        "Strong village community, public road, low ejerudgift (1.780/md)",
+        "Appliances included"
       ],
       "cons": [
-        "Condition report not online yet (Hellegade has only the brochure + energy label)",
-        "Wood-panelled ceilings",
-        "Fibre-cement roof, BBR says incl. asbestos",
-        "419 days listed (−2.3%) – ~38 min / 42 km; shops ~2 km"
+        "Private water supply (privat vandforsyningsanlæg): running costs, water quality tests and pump upkeep not in ejerudgift",
+        "Landzone: limits extensions/outbuildings",
+        "Rural village (Gimming) location; likely car dependent, smaller buyer pool",
+        "Tilstandsrapport and elrapport not yet available: condition unknown",
+        "Servitut from 1968 (min. 110 m2 single-family house, restrictions on business/signage) and 1998 aviation-height servitut (25 m+) - minor",
+        "Actual 2024 electricity use (15.501 kWh) far above calculated heating use; real heating cost uncertain"
       ],
       "curated": true,
       "added": "2026-11-29",
@@ -22110,9 +22144,12 @@
       "boligsiden": "https://www.boligsiden.dk/adresse/bopladsen-6-8930-randers-noe",
       "repairs": {
         "status": "pending",
-        "summary": "Hellegade has published the sales brochure and energy label, but not the condition report yet."
+        "summary": "Sales prospectus and energy label received; condition and electrical reports are still being made. Big house with a heat pump and 2 baths at a fair price per m² and lots of room to haggle, but the priciest, in a village, with high actual power use and reports still being made.",
+        "items": [],
+        "checked": "2026-11-30",
+        "docs": []
       }
     }
   ],
-  "updated": "2026-11-29 14:11"
+  "updated": "2026-11-30 18:26"
 }
